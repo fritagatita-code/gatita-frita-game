@@ -1,0 +1,4665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gatitxs Gaming - Gatita Frita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colores principales */
+            --rosa-claro: #FCDCF9;
+            --morado-uva: #B24592;
+            --rosa-chicle: #FF4083;
+            --fucsia: #FF4DF6;
+            --morado-nocturno: #411B87;
+            --cyber-oscuro: #1a0033;
+            --morado-admin: #2d1055;
+
+            /* Categorías: degradado del verde aqua (1) al lila (7) */
+            --c1: hsl(172, 72%, 56%);
+            --c2: hsl(188, 72%, 59%);
+            --c3: hsl(205, 72%, 62%);
+            --c4: hsl(221, 72%, 66%);
+            --c5: hsl(238, 72%, 70%);
+            --c6: hsl(254, 72%, 73%);
+            --c7: hsl(270, 72%, 76%);
+
+            /* Gradientes */
+            --gradient-title: linear-gradient(135deg, #B24592, #FF4083);
+            --gradient-bg: linear-gradient(180deg, #411B87 0%, #1a0033 100%);
+            --gradient-section: linear-gradient(135deg, rgba(178, 69, 146, 0.2), rgba(255, 64, 131, 0.2));
+
+            --safe-b: env(safe-area-inset-bottom, 0px);
+            --safe-t: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--gradient-bg);
+            background-color: var(--cyber-oscuro);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body.con-vista {
+            overflow: hidden;
+        }
+
+        /* Íconos SVG (reemplazan a los emojis para que todo use la misma paleta) */
+        .ico {
+            width: 1.15em;
+            height: 1.15em;
+            fill: currentColor;
+            vertical-align: -0.18em;
+            flex-shrink: 0;
+        }
+
+        .ico-titulo {
+            width: 38px;
+            height: 38px;
+            fill: currentColor;
+            color: var(--fucsia);
+        }
+
+        /* Estrellas de fondo */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Decoraciones flotantes */
+        .float-decoration {
+            position: fixed;
+            width: 2.6rem;
+            height: 2.6rem;
+            fill: var(--rosa-claro);
+            opacity: 0.1;
+            animation: float 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: -1px;
+            user-select: none;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 77, 246, 0.4)); }
+            50% { filter: drop-shadow(0 0 30px rgba(178, 69, 146, 0.6)); }
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--rosa-claro);
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+        }
+
+        /* Menú hamburguesa */
+        .menu-button {
+            position: fixed;
+            top: calc(20px + var(--safe-t));
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--morado-uva), var(--rosa-chicle));
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            box-shadow: 0 5px 20px rgba(255, 64, 131, 0.5);
+            transition: all 0.3s;
+        }
+
+        .menu-button.active {
+            display: flex;
+        }
+
+        .menu-button span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .menu-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(255, 64, 131, 0.7);
+        }
+
+        .menu-button.open span:nth-child(1) {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .menu-button.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-button.open span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        /* Menú overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 350px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--morado-nocturno), var(--cyber-oscuro));
+            z-index: 1000;
+            padding: calc(100px + var(--safe-t)) 25px 25px;
+            transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .menu-overlay.open {
+            left: 0;
+        }
+
+        .menu-item {
+            background: var(--gradient-section);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--rosa-chicle);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            column-gap: 14px;
+            align-items: center;
+        }
+
+        .menu-item.destacado {
+            border-color: var(--c1);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 77, 246, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+            border-color: var(--fucsia);
+            box-shadow: 0 5px 20px rgba(255, 77, 246, 0.4);
+        }
+
+        .menu-icon {
+            grid-row: span 2;
+            width: 2rem;
+            height: 2rem;
+            fill: var(--fucsia);
+        }
+
+        .menu-item.destacado .menu-icon {
+            fill: var(--c1);
+        }
+
+        .menu-item h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--fucsia);
+            font-size: 1.15rem;
+            margin-bottom: 2px;
+        }
+
+        .menu-item.destacado h4 {
+            color: var(--c1);
+        }
+
+        .menu-item p {
+            color: var(--rosa-claro);
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Secciones */
+        .section {
+            background: linear-gradient(135deg, rgba(178, 69, 146, 0.15), rgba(65, 27, 135, 0.3));
+            backdrop-filter: blur(15px);
+            border: 3px solid var(--morado-uva);
+            border-radius: 30px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(178, 69, 146, 0.3);
+            transition: all 0.4s;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .section > * {
+            margin-bottom: 1.5rem;
+        }
+
+        .section > *:last-child {
+            margin-bottom: 0;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(178, 69, 146, 0.5);
+            border-color: var(--rosa-chicle);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 40px;
+        }
+
+        /* Sección de búsqueda */
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input[type="text"], input[type="password"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 25px;
+            border: 3px solid var(--morado-uva);
+            border-radius: 30px;
+            background: rgba(252, 220, 249, 0.95);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--morado-nocturno);
+            outline: none;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--fucsia);
+            background: white;
+            box-shadow: 0 0 25px rgba(255, 77, 246, 0.5);
+            transform: scale(1.02);
+        }
+
+        button {
+            padding: 18px 40px;
+            background: var(--gradient-title);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 64, 131, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 64, 131, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-mini {
+            padding: 9px 16px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+
+        .btn-mini.gris {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-link {
+            background: none;
+            box-shadow: none;
+            padding: 8px 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--rosa-claro);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .btn-link::before {
+            display: none;
+        }
+
+        .btn-link:hover {
+            transform: none;
+            box-shadow: none;
+            color: white;
+        }
+
+        /* Campos de formulario */
+        .campo {
+            display: block;
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .campo label {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--rosa-claro);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .campo input[type="text"], .campo input[type="password"] {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 14px 18px;
+            border-radius: 18px;
+        }
+
+        .campo small {
+            display: block;
+            margin-top: 6px;
+            color: var(--rosa-claro);
+            opacity: 0.85;
+            font-size: 0.85rem;
+        }
+
+        /* Acceso: pestañas Entrar / Soy nuevx */
+        .tabs {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 11px 24px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid var(--morado-uva);
+            box-shadow: none;
+        }
+
+        .tab.activo {
+            background: var(--gradient-title);
+            border-color: transparent;
+        }
+
+        .registro {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .registro-de {
+            text-align: center;
+            color: var(--c1);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .nota {
+            text-align: center;
+            color: var(--rosa-claro);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .nota a {
+            color: var(--fucsia);
+        }
+
+        .login-estado {
+            text-align: center;
+            color: var(--rosa-claro);
+            min-height: 1.2em;
+        }
+
+        /* Saludo */
+        .greeting {
+            text-align: center;
+            margin: 2rem 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .greeting h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--fucsia);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .greeting h4 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            color: var(--rosa-claro);
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .greeting .cat-wave {
+            width: 3.2rem;
+            height: 3.2rem;
+            fill: var(--fucsia);
+            display: inline-block;
+            animation: wave 1.5s infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .codigo-amigo {
+            color: var(--fucsia);
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-copiar {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Sección de puntaje */
+        .score-section {
+            text-align: center;
+            padding: 3.5rem;
+            background: linear-gradient(135deg, rgba(255, 77, 246, 0.15), rgba(178, 69, 146, 0.25));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-display {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(4rem, 12vw, 7rem);
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: scoreGlow 2.5s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -2px;
+        }
+
+        .score-display.festejo {
+            animation: scoreGlow 2.5s ease-in-out infinite, festejo 0.45s ease-in-out 4;
+        }
+
+        @keyframes scoreGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 25px rgba(255, 77, 246, 0.8));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 45px rgba(255, 77, 246, 1));
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes festejo {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.18) rotate(-2deg); }
+        }
+
+        .score-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--rosa-claro);
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .score-message {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--fucsia);
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            margin-top: 1.5rem;
+        }
+
+        .score-delta {
+            position: absolute;
+            left: 50%;
+            top: 42%;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: var(--c1);
+            pointer-events: none;
+            text-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+            animation: deltaSube 1.9s ease-out forwards;
+        }
+
+        .score-delta.negativo {
+            color: var(--rosa-chicle);
+        }
+
+        @keyframes deltaSube {
+            from { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+            20% { opacity: 1; }
+            to { opacity: 0; transform: translate(-50%, -90px) scale(1.15); }
+        }
+
+        .chispa {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 22px;
+            height: 22px;
+            margin: -11px 0 0 -11px;
+            fill: var(--fucsia);
+            pointer-events: none;
+            animation: chispa 1.1s ease-out forwards;
+        }
+
+        @keyframes chispa {
+            from { transform: translate(0, 0) scale(0.4); opacity: 1; }
+            to { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(180deg); opacity: 0; }
+        }
+
+        /* Estrellas fugaces en el score */
+        .shooting-star {
+            position: absolute;
+            width: 2rem;
+            height: 2rem;
+            animation: shoot 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px currentColor);
+            fill: currentColor;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            25% {
+                opacity: 1;
+            }
+            50% {
+                transform: translate(100px, -100px) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(200px, -200px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sección de premios */
+        .prizes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .prize-column {
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .prize-column:nth-child(1) {
+            border-color: var(--fucsia);
+        }
+
+        .prize-column:nth-child(2) {
+            border-color: var(--rosa-chicle);
+        }
+
+        .prize-column:nth-child(3) {
+            border-color: var(--morado-uva);
+        }
+
+        .prize-column:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 77, 246, 0.4);
+        }
+
+        .prize-header {
+            padding: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-align: center;
+            user-select: none;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .prize-column:nth-child(1) .prize-header {
+            background: linear-gradient(135deg, var(--fucsia), var(--rosa-chicle));
+        }
+
+        .prize-column:nth-child(2) .prize-header {
+            background: linear-gradient(135deg, var(--rosa-chicle), var(--morado-uva));
+        }
+
+        .prize-column:nth-child(3) .prize-header {
+            background: linear-gradient(135deg, var(--morado-uva), var(--morado-nocturno));
+        }
+
+        .prize-header:hover {
+            filter: brightness(1.2);
+        }
+
+        .prize-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 20px;
+        }
+
+        .prize-content.open {
+            max-height: 1600px;
+            padding: 20px;
+        }
+
+        .prize-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            border-left: 5px solid;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: all 0.3s;
+        }
+
+        .prize-column:nth-child(1) .prize-item {
+            border-left-color: var(--fucsia);
+        }
+
+        .prize-column:nth-child(2) .prize-item {
+            border-left-color: var(--rosa-chicle);
+        }
+
+        .prize-column:nth-child(3) .prize-item {
+            border-left-color: var(--morado-uva);
+        }
+
+        .prize-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(6px);
+        }
+
+        .prize-item.por-confirmar span {
+            color: var(--rosa-claro);
+            font-size: 0.85rem;
+        }
+
+        .prize-item.vacio {
+            opacity: 0.75;
+        }
+
+        .nivel-saldo {
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--rosa-claro);
+            font-size: 0.95rem;
+        }
+
+        .premio-oferta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .premio-tipo {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--c1);
+            letter-spacing: 0.06em;
+        }
+
+        .premio-fila {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .premio-costo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: var(--fucsia);
+        }
+
+        .premio-falta {
+            font-size: 0.82rem;
+            color: var(--rosa-claro);
+        }
+
+        .sub-lista {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--rosa-claro);
+            margin: 16px 0 8px;
+        }
+
+        /* Tarjeta de Credimiau */
+        .credimiau-card {
+            background: linear-gradient(135deg, var(--morado-uva), var(--morado-nocturno));
+            border: 2px solid var(--fucsia);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(178, 69, 146, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .credimiau-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .credimiau-card p {
+            color: var(--rosa-claro);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Perfil */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .profile-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--morado-uva);
+            border-radius: 20px;
+            padding: 18px;
+            transition: all 0.3s;
+        }
+
+        .profile-field:hover {
+            border-color: var(--fucsia);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .profile-field label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--rosa-claro);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .profile-field label .ico {
+            fill: var(--fucsia);
+        }
+
+        .profile-field input {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 12px;
+            border: 2px solid var(--rosa-chicle);
+            border-radius: 15px;
+            background: rgba(252, 220, 249, 0.9);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            color: var(--morado-nocturno);
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .profile-field input:focus {
+            background: white;
+            box-shadow: 0 0 15px rgba(255, 77, 246, 0.4);
+            transform: none;
+        }
+
+        .profile-field input:disabled {
+            background: rgba(255, 255, 255, 0.15);
+            cursor: not-allowed;
+            color: rgba(255, 255, 255, 0.75);
+            border-color: rgba(178, 69, 146, 0.5);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            background: linear-gradient(135deg, rgba(45, 16, 85, 0.95), rgba(26, 0, 51, 0.95));
+            border: 3px solid var(--fucsia);
+            box-shadow: 0 0 60px rgba(255, 77, 246, 0.8);
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .admin-panel:hover {
+            transform: none;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .admin-controls button {
+            font-size: 0.92rem;
+            padding: 12px 20px;
+        }
+
+        .admin-table {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: rgba(26, 0, 51, 0.5);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid rgba(255, 77, 246, 0.2);
+        }
+
+        th {
+            background: var(--gradient-title);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        td input {
+            width: 100%;
+            min-width: 80px;
+            margin: 0;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--rosa-chicle);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        td input[type="text"] {
+            min-width: 80px;
+            padding: 8px;
+            border-radius: 8px;
+            border-width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        td input[type="text"]:focus {
+            transform: none;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .delete-btn {
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+        }
+
+        .sort-btn {
+            background: linear-gradient(135deg, var(--morado-uva), var(--morado-nocturno));
+        }
+
+        .adm-filtros {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .adm-filtros input[type="text"] {
+            margin: 0;
+            min-width: 200px;
+            padding: 12px 18px;
+            border-radius: 15px;
+            border: 2px solid var(--fucsia);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .adm-filtros input[type="text"]:focus {
+            transform: none;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .sel {
+            padding: 12px 14px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid var(--fucsia);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .sel option {
+            color: var(--cyber-oscuro);
+        }
+
+        .adm-info {
+            color: var(--rosa-claro);
+            font-size: 0.9rem;
+        }
+
+        .it-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 77, 246, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .it-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .it-sub, .it-mj {
+            color: var(--rosa-claro);
+            font-size: 0.9rem;
+        }
+
+        .it-total {
+            margin-top: 4px;
+        }
+
+        .it-card .modal-acciones {
+            justify-content: flex-start;
+            margin-top: 10px;
+        }
+
+        .estado {
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .estado.Pendiente { background: #ffb347; color: var(--cyber-oscuro); }
+        .estado.Confirmado { background: var(--c1); color: var(--cyber-oscuro); }
+        .estado.Cancelado { background: rgba(255, 255, 255, 0.25); }
+
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--morado-nocturno), var(--cyber-oscuro));
+            border: 3px solid var(--fucsia);
+            border-radius: 30px;
+            padding: 2.5rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .modal-content.chico {
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .modal-content .section-title {
+            padding: 0 52px;
+        }
+
+        .modal-content.chico .section-title {
+            font-size: clamp(1.4rem, 5vw, 1.9rem);
+        }
+
+        .modal-content.chico p {
+            color: var(--rosa-claro);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content.chico p b {
+            color: white;
+        }
+
+        .modal-acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1.25rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--morado-uva), var(--rosa-chicle));
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0;
+            box-shadow: 0 5px 20px rgba(255, 64, 131, 0.5);
+            z-index: 2;
+        }
+
+        .modal-close span {
+            width: 24px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            position: absolute;
+        }
+
+        .modal-close span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+
+        .modal-close span:nth-child(2) {
+            transform: rotate(-45deg);
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(255, 64, 131, 0.7);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--rosa-chicle);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--fucsia);
+            transform: translateX(10px);
+        }
+
+        .faq-question {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--fucsia);
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-answer {
+            color: var(--rosa-claro);
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            margin-top: 10px;
+        }
+
+        .faq-answer b {
+            color: white;
+        }
+
+        .bonus-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gradient-section);
+            border: 2px solid var(--fucsia);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .bonus-box .titulo {
+            font-size: 1.2rem;
+            color: var(--fucsia);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .bonus-box p {
+            font-size: 1rem;
+            color: var(--rosa-claro);
+            line-height: 1.6;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Notificaciones */
+        .notification {
+            position: fixed;
+            top: calc(20px + var(--safe-t));
+            right: 20px;
+            left: auto;
+            background: var(--gradient-title);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 64, 131, 0.6);
+            z-index: 3000;
+            animation: slideInRight 0.4s ease-out;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            max-width: min(380px, calc(100vw - 40px));
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            white-space: pre-line;
+        }
+
+        .notification.ok {
+            background: linear-gradient(135deg, #1f9e8a, var(--morado-uva));
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #d0215f, var(--morado-nocturno));
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ═══════════ VISTAS A PANTALLA COMPLETA ═══════════ */
+        .vista {
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            background: var(--gradient-bg);
+            background-color: var(--cyber-oscuro);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: calc(var(--safe-b) + 110px);
+        }
+
+        .vista-top {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(26, 0, 51, 0.93);
+            backdrop-filter: blur(10px);
+            padding: calc(12px + var(--safe-t)) 16px 8px;
+            border-bottom: 2px solid rgba(255, 77, 246, 0.35);
+        }
+
+        .vista-top-fila {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vista-titulo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.25rem, 4.5vw, 2rem);
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex: 1;
+            line-height: 1.2;
+        }
+
+        .btn-volver {
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+
+        .vista-cuerpo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .vista-intro {
+            color: var(--rosa-claro);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        /* Chips de categorías */
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 0 6px;
+            max-width: 1200px;
+            margin: 0 auto;
+            scrollbar-width: thin;
+        }
+
+        .chips::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .chip {
+            flex-shrink: 0;
+            padding: 8px 14px;
+            font-size: 0.88rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid var(--cc, var(--fucsia));
+            color: var(--cc, white);
+            box-shadow: none;
+        }
+
+        .chip.activo {
+            background: var(--cc, var(--fucsia));
+            color: var(--cyber-oscuro);
+        }
+
+        .chip:hover {
+            transform: translateY(-2px);
+            box-shadow: none;
+        }
+
+        .chip-fija {
+            display: inline-block;
+            cursor: default;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Galería */
+        .grupo {
+            margin-bottom: 2.5rem;
+        }
+
+        .grupo-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding: 10px 16px;
+            border-left: 6px solid var(--cc);
+            border-radius: 0 14px 14px 0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .grupo-head h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--cc);
+        }
+
+        .grupo-num {
+            margin-left: auto;
+            font-size: 0.85rem;
+            color: var(--rosa-claro);
+            white-space: nowrap;
+        }
+
+        .mj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .mj-card {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(26, 0, 51, 0.6);
+            border: 3px solid var(--cc);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .mj-poster {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--cc), var(--morado-nocturno));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .mj-poster img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mj-poster-fb {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: white;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .mj-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 9px 12px 11px;
+            gap: 6px;
+        }
+
+        .mj-nombre {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: baseline;
+        }
+
+        .mj-cat {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: var(--cc);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .mj-niveles {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: auto;
+        }
+
+        .mj-nivel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 2px 4px 2px 12px;
+        }
+
+        .mj-nivel-n {
+            font-weight: 700;
+            color: var(--rosa-claro);
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .mj-pts {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--cc);
+            white-space: nowrap;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .qty button {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .qty button.mas {
+            background: var(--gradient-title);
+        }
+
+        .qty button:hover {
+            transform: scale(1.08);
+            box-shadow: none;
+        }
+
+        .qty output {
+            min-width: 2ch;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .qty output.con {
+            color: var(--fucsia);
+        }
+
+        /* Botón flotante de WhatsApp */
+        .fab-wa {
+            position: fixed;
+            right: 18px;
+            bottom: calc(18px + var(--safe-b));
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            padding: 0;
+            z-index: 1600;
+            background: var(--cyber-oscuro);
+            border: 3px solid var(--fucsia);
+            box-shadow: 0 8px 28px rgba(255, 77, 246, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .fab-wa::before {
+            display: none;
+        }
+
+        .fab-wa img, .fab-wa .ico {
+            width: 42px;
+            height: 42px;
+        }
+
+        .fab-wa.pop {
+            animation: fabPop 0.55s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes fabPop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .fab-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px;
+            border-radius: 13px;
+            background: var(--rosa-chicle);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--cyber-oscuro);
+        }
+
+        /* Panel lateral del ticket */
+        .carrito {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: min(430px, 100%);
+            z-index: 1700;
+            background: linear-gradient(180deg, var(--morado-nocturno), var(--cyber-oscuro));
+            border-left: 3px solid var(--fucsia);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5);
+            transform: translateX(105%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carrito.abierto {
+            transform: translateX(0);
+        }
+
+        .carrito-fondo {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1650;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .carrito-fondo.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .carrito-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: calc(12px + var(--safe-t)) 14px 6px;
+        }
+
+        .carrito-top .btn-volver {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .carrito h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            padding: 4px 18px 8px;
+            color: var(--fucsia);
+        }
+
+        .carrito-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 18px 12px;
+        }
+
+        .carrito-pie {
+            padding: 12px 18px calc(16px + var(--safe-b));
+            border-top: 2px solid rgba(255, 77, 246, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .c-cat {
+            margin: 14px 0 4px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: var(--cc);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--cc);
+            padding-bottom: 4px;
+        }
+
+        .c-fila {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .c-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .c-nombre {
+            font-weight: 700;
+        }
+
+        .c-sub {
+            font-size: 0.82rem;
+            color: var(--rosa-claro);
+        }
+
+        .c-pts {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: right;
+            white-space: nowrap;
+            min-width: 72px;
+        }
+
+        .c-pts.menos {
+            color: var(--rosa-chicle);
+        }
+
+        .qty-chica button {
+            width: 28px;
+            height: 28px;
+        }
+
+        .c-total {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        .c-total.grande {
+            font-size: 1.25rem;
+            color: var(--fucsia);
+        }
+
+        .c-vacio {
+            color: var(--rosa-claro);
+            text-align: center;
+            padding: 1.5rem 0.5rem;
+            line-height: 1.6;
+        }
+
+        .aviso-pendiente {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: rgba(255, 179, 71, 0.15);
+            border: 2px solid #ffb347;
+            border-radius: 14px;
+            padding: 12px;
+            margin: 6px 0 10px;
+            line-height: 1.5;
+        }
+
+        .aviso-pendiente .ico {
+            fill: #ffb347;
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+
+        .aviso-pendiente .btn-mini {
+            margin-top: 6px;
+        }
+
+        .btn-wa-enviar {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            width: 100%;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-wa-enviar img {
+            width: 26px;
+            height: 26px;
+        }
+
+        .btn-extra {
+            background: transparent;
+            border: 2px dashed var(--fucsia);
+            box-shadow: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Calcula tu nivel (termómetro) */
+        .termo-leyenda {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .termo-scroll {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .termo-escalado {
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .termo {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform-origin: 0 0;
+        }
+
+        .termo-lineas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            overflow: visible;
+        }
+
+        .termo-item {
+            position: absolute;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border-left: 4px solid var(--cc);
+            min-height: 40px;
+            line-height: 1.25;
+        }
+
+        .termo-item b {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .t-niv {
+            color: var(--rosa-claro);
+            font-size: 0.85rem;
+        }
+
+        .t-cat {
+            color: var(--cc);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .t-dif {
+            margin-left: auto;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--cc);
+        }
+
+        .termo-extremo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--rosa-claro);
+            font-size: 0.9rem;
+        }
+
+        .termo-zoom {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(16px + var(--safe-b));
+            z-index: 1550;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 0, 51, 0.94);
+            border: 2px solid var(--fucsia);
+            border-radius: 999px;
+            padding: 6px 10px;
+        }
+
+        .termo-zoom button {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+        }
+
+        .termo-zoom span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            min-width: 4ch;
+            text-align: center;
+        }
+
+        /* Arcade */
+        .arcade-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        #arcadeCanvas {
+            width: 100%;
+            aspect-ratio: 320 / 140;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            border: 3px solid var(--fucsia);
+            border-radius: 14px;
+            background: #12002a;
+            display: block;
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        .arcade-hud {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 1rem 0;
+        }
+
+        .hud-caja {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 77, 246, 0.35);
+            border-radius: 14px;
+            padding: 10px 14px;
+        }
+
+        .hud-caja small {
+            display: block;
+            color: var(--rosa-claro);
+            font-size: 0.8rem;
+        }
+
+        .hud-caja b {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .barra {
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .barra > i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--gradient-title);
+        }
+
+        .arcade-mensaje {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--fucsia);
+            min-height: 1.5em;
+            margin: 0.5rem 0 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .prizes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .menu-overlay {
+                width: 100%;
+                left: -100%;
+            }
+
+            input[type="text"], input[type="password"] {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 2rem 1.25rem;
+            }
+
+            .section-title {
+                padding: 0 30px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cyber-oscuro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-title);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--fucsia), var(--rosa-chicle));
+        }
+    </style>
+</head>
+<body>
+    <!-- ══════════ ÍCONOS (un solo juego de íconos para todo el sitio) ══════════ -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="i-gato" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 2l5 5h8l5-5v10c0 5-4 9-9 9s-9-4-9-9V2zm5.5 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM10.5 16h3L12 17.5z"/></symbol>
+        <symbol id="i-papas" viewBox="0 0 24 24"><path d="M7 3h2v5H7zM10.2 2h2v6h-2zM13.4 3h2v5h-2zM16.5 4.5h2V8h-2zM5 9h14l-1.6 12H6.6z"/></symbol>
+        <symbol id="i-huella" viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="5" ry="4.5"/><ellipse cx="5.5" cy="10.5" rx="2" ry="2.6"/><ellipse cx="9.5" cy="6.5" rx="2" ry="2.6"/><ellipse cx="14.5" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.6"/></symbol>
+        <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+        <symbol id="i-destello" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
+        <symbol id="i-regalo" viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></symbol>
+        <symbol id="i-moneda" viewBox="0 0 24 24"><path d="M15 4c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zM3 12c0-2.61 1.67-4.83 4-5.65V4.26C3.55 5.15 1 8.27 1 12s2.55 6.85 6 7.74v-2.09c-2.33-.82-4-3.04-4-5.65z"/></symbol>
+        <symbol id="i-llave" viewBox="0 0 24 24"><path d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol>
+        <symbol id="i-salir" viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></symbol>
+        <symbol id="i-reloj" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></symbol>
+        <symbol id="i-pregunta" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></symbol>
+        <symbol id="i-megafono" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></symbol>
+        <symbol id="i-galeria" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
+        <symbol id="i-termo" viewBox="0 0 24 24"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-4-8c0-.55.45-1 1-1s1 .45 1 1h-1v1h1v2h-1v1h1v2h-2V5z"/></symbol>
+        <symbol id="i-invader" viewBox="0 0 11 8"><path shape-rendering="crispEdges" d="M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1H2zM1 3h2v1H1zM4 3h3v1H4zM8 3h2v1H8zM0 4h11v1H0zM0 5h1v1H0zM2 5h7v1H2zM10 5h1v1h-1zM0 6h1v1H0zM2 6h1v1H2zM8 6h1v1H8zM10 6h1v1h-1zM3 7h2v1H3zM6 7h2v1H6z"/></symbol>
+        <symbol id="i-id" viewBox="0 0 24 24"><path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 12c.83 0 1.5.67 1.5 1.5S9.83 15 9 15s-1.5-.67-1.5-1.5S8.17 12 9 12zm3 6H6v-.75c0-1 2-1.5 3-1.5s3 .5 3 1.5V18zm1-9h-2V4h2v5zm5 7.5h-4V15h4v1.5zm0-3h-4V12h4v1.5z"/></symbol>
+        <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+        <symbol id="i-amigos" viewBox="0 0 24 24"><path d="M8 10H5V7H3v3H0v2h3v3h2v-3h3v-2zm10 1c1.66 0 2.99-1.34 2.99-3S19.66 5 18 5c-.32 0-.63.05-.91.14.57.81.9 1.79.9 2.86s-.34 2.04-.9 2.86c.28.09.59.14.91.14zm-5 0c1.66 0 2.99-1.34 2.99-3S14.66 5 13 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm6.62 2.16c.83.73 1.38 1.66 1.38 2.84v2h3v-2c0-1.54-2.37-2.49-4.38-2.84zM13 13c-2 0-6 1-6 3v2h12v-2c0-2-4-3-6-3z"/></symbol>
+        <symbol id="i-trofeo" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></symbol>
+        <symbol id="i-pastel" viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.75 16.64 5.88 17 4.96 17c-.73 0-1.4-.23-1.96-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.61c-.56.38-1.23.61-1.96.61-.92 0-1.79-.36-2.44-1.01zM18 9h-5V7h-2v2H6c-1.66 0-3 1.34-3 3v1.54c0 1.08.88 1.96 1.96 1.96.52 0 1.02-.2 1.38-.57l2.14-2.13 2.13 2.13c.74.74 2.03.74 2.77 0l2.14-2.13 2.13 2.13c.37.37.86.57 1.38.57 1.08 0 1.96-.88 1.96-1.96V12C21 10.34 19.66 9 18 9z"/></symbol>
+        <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></symbol>
+        <symbol id="i-mas" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+        <symbol id="i-menos" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></symbol>
+        <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+        <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+        <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+        <symbol id="i-cripto" viewBox="0 0 24 24"><path d="M17.06 11.57c.59-.69.94-1.59.94-2.57 0-1.86-1.27-3.43-3-3.87V3h-2v2h-2V3H9v2H6v2h2v10H6v2h3v2h2v-2h2v2h2v-2c2.21 0 4-1.79 4-4 0-1.45-.78-2.73-1.94-3.43zM10 7h4c1.1 0 2 .9 2 2s-.9 2-2 2h-4V7zm5 10h-5v-4h5c1.1 0 2 .9 2 2s-.9 2-2 2z"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></symbol>
+        <symbol id="i-zoommas" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm2.5-4h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></symbol>
+        <symbol id="i-zoommenos" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7z"/></symbol>
+        <symbol id="i-guardar" viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></symbol>
+        <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+        <symbol id="i-refrescar" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+        <symbol id="i-candado" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+        <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+    </svg>
+
+    <!-- Estrellas -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Decoraciones -->
+    <svg class="float-decoration" style="top: 8%; left: 5%; animation-delay: 0s;"><use href="#i-gato"/></svg>
+    <svg class="float-decoration" style="top: 15%; right: 8%; animation-delay: 1s;"><use href="#i-papas"/></svg>
+    <svg class="float-decoration" style="top: 55%; left: 7%; animation-delay: 2s;"><use href="#i-estrella"/></svg>
+    <svg class="float-decoration" style="top: 65%; right: 6%; animation-delay: 1.5s;"><use href="#i-destello"/></svg>
+    <svg class="float-decoration" style="top: 35%; right: 12%; animation-delay: 0.8s;"><use href="#i-huella"/></svg>
+    <svg class="float-decoration" style="top: 75%; left: 10%; animation-delay: 2.5s;"><use href="#i-destello"/></svg>
+
+    <!-- Menú hamburguesa -->
+    <button class="menu-button" id="menuBtn" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="menu-overlay" id="menuOverlay">
+        <div class="menu-item destacado" onclick="abrirVista('galeria')">
+            <svg class="menu-icon"><use href="#i-galeria"/></svg>
+            <h4>Galería de Minijuegos</h4>
+            <p>Arma tu ticket y suma puntos</p>
+        </div>
+
+        <div class="menu-item destacado" onclick="abrirVista('nivel')">
+            <svg class="menu-icon"><use href="#i-termo"/></svg>
+            <h4>Calcula tu nivel</h4>
+            <p>Del más sencillo al más difícil</p>
+        </div>
+
+        <div class="menu-item destacado" onclick="abrirVista('arcade')">
+            <svg class="menu-icon"><use href="#i-invader"/></svg>
+            <h4>Arcade Frito</h4>
+            <p>Juega y gana puntitos extra</p>
+        </div>
+
+        <div class="menu-item" onclick="showScoreFrito()">
+            <svg class="menu-icon"><use href="#i-trofeo"/></svg>
+            <h4>Score Frito</h4>
+            <p>Panel de puntaje</p>
+        </div>
+
+        <div class="menu-item" onclick="showSchedule()">
+            <svg class="menu-icon"><use href="#i-reloj"/></svg>
+            <h4>Horarios</h4>
+            <p>Días y horas de atención</p>
+        </div>
+
+        <div class="menu-item" onclick="showFAQ()">
+            <svg class="menu-icon"><use href="#i-pregunta"/></svg>
+            <h4>Dudas Felinas</h4>
+            <p>Preguntas frecuentes</p>
+        </div>
+
+        <div class="menu-item" onclick="showPromos()">
+            <svg class="menu-icon"><use href="#i-megafono"/></svg>
+            <h4>Promos y Aventuras</h4>
+            <p>Ofertas de temporada</p>
+        </div>
+
+        <div class="menu-item" onclick="logout()">
+            <svg class="menu-icon"><use href="#i-salir"/></svg>
+            <h4>¡Salir de aquí!</h4>
+            <p>Regresar al inicio</p>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header">
+        <h1 id="tituloPrincipal">Gatitxs Gaming</h1>
+        <h2>¡Bienvenidx Gatitx Fritx!</h2>
+    </div>
+
+    <div class="container">
+        <!-- Sección Login / Registro -->
+        <div class="section" id="loginSection">
+            <h2 class="section-title">
+                <svg class="ico-titulo"><use href="#i-llave"/></svg>
+                Acceso
+            </h2>
+
+            <div class="tabs">
+                <button class="tab activo" id="tabEntrar" onclick="mostrarTabAcceso('entrar')">Entrar</button>
+                <button class="tab" id="tabNuevo" onclick="mostrarTabAcceso('nuevo')">Soy nuevx</button>
+            </div>
+
+            <!-- Entrar -->
+            <div id="panelEntrar">
+                <div class="search-container">
+                    <input type="text" id="playerIdInput" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off"
+                           placeholder="Tu ID de 10 dígitos" oninput="soloNumeros(this, 10)"
+                           onkeydown="if (event.key === 'Enter') unlockProfile(document.getElementById('btnEntrar'))" />
+                    <button id="btnEntrar" onclick="unlockProfile(this)">Desbloquear</button>
+                </div>
+                <p class="login-estado" id="loginEstado"></p>
+            </div>
+
+            <!-- Soy nuevx -->
+            <div id="panelNuevo" class="hidden registro">
+                <div id="regPaso1">
+                    <div class="campo">
+                        <label for="regCodigo">Código de referido</label>
+                        <input type="text" id="regCodigo" autocomplete="off" placeholder="Ej. GF1234" maxlength="12"
+                               oninput="this.value = this.value.toUpperCase().replace(/\s/g, '')"
+                               onkeydown="if (event.key === 'Enter') validarCodigoReferido(document.getElementById('btnReferido'))" />
+                        <small>Te lo comparte quien te invitó, o pídelo por WhatsApp a Gatita Frita: 55 6912 1206</small>
+                    </div>
+                    <div class="button-group">
+                        <button id="btnReferido" onclick="validarCodigoReferido(this)">Continuar</button>
+                    </div>
+                </div>
+
+                <div id="regPaso2" class="hidden">
+                    <p class="registro-de">Te invitó: <span id="regDe"></span></p>
+                    <div class="campo">
+                        <label for="regId">Tu ID (10 dígitos)</label>
+                        <input type="text" id="regId" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off"
+                               placeholder="10 números" oninput="soloNumeros(this, 10)" />
+                        <small>Escríbelo como te indicamos. Solo números.</small>
+                    </div>
+                    <div class="campo">
+                        <label for="regNombre">Nombre frito</label>
+                        <input type="text" id="regNombre" maxlength="30" autocomplete="off" placeholder="¿Cómo te llamamos?" />
+                    </div>
+                    <div class="campo">
+                        <label for="regCumple">Cumpleaños</label>
+                        <input type="text" id="regCumple" inputmode="numeric" maxlength="10" autocomplete="off"
+                               placeholder="DD/MM/AAAA" oninput="mascaraFecha(this)" />
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-link" onclick="pasoRegistro(1)">Cambiar código</button>
+                        <button id="btnRegistrar" onclick="registrarme(this)">Registrarme</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido desbloqueado -->
+        <div id="unlockedContent" class="hidden">
+            <!-- Saludo -->
+            <div class="greeting hidden" id="greeting">
+                <svg class="cat-wave"><use href="#i-gato"/></svg>
+                <h3 id="greetingName">Holi!</h3>
+                <h4><span id="greetingCode"></span><button class="btn-copiar" onclick="copiarCodigo()" aria-label="Copiar código"><svg class="ico"><use href="#i-copiar"/></svg> Copiar</button></h4>
+            </div>
+
+            <!-- Puntaje -->
+            <div class="section score-section" id="scoreSection">
+                <svg class="shooting-star" style="top: 10%; left: 10%; color: var(--fucsia);"><use href="#i-destello"/></svg>
+                <svg class="shooting-star" style="top: 15%; right: 15%; color: var(--rosa-chicle); animation-delay: 1s;"><use href="#i-estrella"/></svg>
+                <svg class="shooting-star" style="bottom: 20%; left: 20%; color: var(--c1); animation-delay: 2s;"><use href="#i-destello"/></svg>
+
+                <svg class="ico-titulo" style="margin-bottom: 1rem;"><use href="#i-estrella"/></svg>
+
+                <div class="score-label">Puntaje Total</div>
+                <div class="score-display" id="scoreDisplay">0</div>
+                <div class="score-message">¡Acumula más puntos Mágicos!</div>
+            </div>
+
+            <!-- Premios -->
+            <div class="section">
+                <h2 class="section-title">
+                    <svg class="ico-titulo"><use href="#i-regalo"/></svg>
+                    ¡PREMIOS!
+                </h2>
+                <div class="prizes-container">
+                    <div class="prize-column">
+                        <div class="prize-header" onclick="togglePrize(this)">
+                            <svg class="ico"><use href="#i-destello"/></svg> Premios Mágicos
+                        </div>
+                        <div class="prize-content" id="magicalPrizes"></div>
+                    </div>
+
+                    <div class="prize-column">
+                        <div class="prize-header" onclick="togglePrize(this)">
+                            <svg class="ico"><use href="#i-papas"/></svg> Descuentos Fritos
+                        </div>
+                        <div class="prize-content" id="fritosDiscounts"></div>
+                    </div>
+
+                    <div class="prize-column">
+                        <div class="prize-header" onclick="togglePrize(this)">
+                            <svg class="ico"><use href="#i-moneda"/></svg> Credimiau
+                        </div>
+                        <div class="prize-content" id="credimiauContent">
+                            <div class="credimiau-card">
+                                <h3 id="credimiauAmount">0</h3>
+                                <p>Crédito disponible</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perfil -->
+            <div class="section">
+                <h2 class="section-title">
+                    <svg class="ico-titulo"><use href="#i-gato"/></svg>
+                    Mi Perfil Felino
+                </h2>
+                <div class="profile-grid">
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-id"/></svg> Player ID</label>
+                        <input type="text" id="profileId" disabled />
+                    </div>
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-lapiz"/></svg> Nombre Frito</label>
+                        <input type="text" id="profileName" maxlength="30" />
+                    </div>
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-amigos"/></svg> Código de amigx</label>
+                        <input type="text" id="profileFriendCode" disabled />
+                    </div>
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-regalo"/></svg> Premios Activos</label>
+                        <input type="text" id="profileActivePrizes" disabled />
+                    </div>
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-trofeo"/></svg> Total Score</label>
+                        <input type="text" id="profileScore" disabled />
+                    </div>
+                    <div class="profile-field">
+                        <label><svg class="ico"><use href="#i-pastel"/></svg> Cumpleaños</label>
+                        <input type="text" id="profileBirthday" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" oninput="mascaraFecha(this)" />
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button onclick="saveProfile(this)"><svg class="ico"><use href="#i-guardar"/></svg> Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="section admin-panel" id="adminPanel">
+            <button class="modal-close" onclick="closeAdminPanel()" aria-label="Cerrar panel admin">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title">
+                <svg class="ico-titulo"><use href="#i-candado"/></svg>
+                Panel de Administrador
+            </h2>
+
+            <div class="tabs">
+                <button class="tab activo" id="admTabUsuarios" onclick="mostrarTabAdmin('usuarios')">Usuarios</button>
+                <button class="tab" id="admTabIter" onclick="mostrarTabAdmin('iter')">Iteraciones</button>
+            </div>
+
+            <!-- Usuarios -->
+            <div id="admUsuarios">
+                <div class="admin-controls">
+                    <button onclick="addNewPlayer()"><svg class="ico"><use href="#i-mas"/></svg> Agregar</button>
+                    <button onclick="recargarUsuariosAdmin(this)"><svg class="ico"><use href="#i-refrescar"/></svg> Actualizar</button>
+                    <button onclick="guardarTodosEnSheets(this)" style="background: linear-gradient(135deg, var(--c1), var(--c3)); color: var(--cyber-oscuro);"><svg class="ico"><use href="#i-guardar"/></svg> GUARDAR EN SHEETS</button>
+                    <button class="sort-btn" onclick="sortBy('id')">ID</button>
+                    <button class="sort-btn" onclick="sortBy('nombre')">Nombre</button>
+                    <button class="sort-btn" onclick="sortBy('score')">Score</button>
+                    <button class="sort-btn" onclick="sortBy('cumple')">Cumpleaños</button>
+                </div>
+                <div class="adm-filtros">
+                    <input type="text" id="searchAdminInput" placeholder="Buscar por ID, nombre o código" oninput="refreshAdminTable()" />
+                    <span class="adm-info" id="adminConteo"></span>
+                    <span class="adm-info" id="adminPendientes"></span>
+                </div>
+                <div class="admin-table">
+                    <table id="adminTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Score</th>
+                                <th>Descuentos fritos</th>
+                                <th>Premios mágicos</th>
+                                <th>Credimiau</th>
+                                <th>Código amigx</th>
+                                <th>Nombre</th>
+                                <th>Cumpleaños</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Iteraciones (tickets) -->
+            <div id="admIter" class="hidden">
+                <div class="adm-filtros">
+                    <select class="sel" id="admHoja" onchange="cargarIteraciones()" aria-label="Mes"></select>
+                    <select class="sel" id="admEstado" onchange="renderIteraciones()" aria-label="Estado">
+                        <option value="">Todos los estados</option>
+                        <option>Pendiente</option>
+                        <option>Confirmado</option>
+                        <option>Cancelado</option>
+                    </select>
+                    <input type="text" id="admBuscar" placeholder="Folio, ID o nombre" oninput="renderIteraciones()" />
+                </div>
+                <p class="adm-info" id="admIterResumen"></p>
+                <div id="admIterLista" style="margin-top: 1rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ VISTA: GALERÍA DE MINIJUEGOS ══════════ -->
+    <div class="vista hidden" id="vista-galeria">
+        <div class="vista-top">
+            <div class="vista-top-fila">
+                <button class="btn-volver" onclick="cerrarVistas()"><svg class="ico"><use href="#i-flecha"/></svg> Volver</button>
+                <div class="vista-titulo">Galería de Minijuegos</div>
+            </div>
+            <div class="chips" id="chipsGaleria"></div>
+        </div>
+        <div class="vista-cuerpo" id="galeriaCuerpo"></div>
+    </div>
+
+    <!-- ══════════ VISTA: CALCULA TU NIVEL ══════════ -->
+    <div class="vista hidden" id="vista-nivel">
+        <div class="vista-top">
+            <div class="vista-top-fila">
+                <button class="btn-volver" onclick="cerrarVistas()"><svg class="ico"><use href="#i-flecha"/></svg> Volver</button>
+                <div class="vista-titulo">Calcula tu nivel</div>
+            </div>
+        </div>
+        <div class="vista-cuerpo">
+            <p class="vista-intro">Todos los minijuegos, del más sencillo (arriba) al más difícil (abajo). Usa la lupa para acercar o alejar.</p>
+            <div class="termo-leyenda" id="termoLeyenda"></div>
+            <div class="termo-scroll" id="termoScroll">
+                <div class="termo-escalado" id="termoEscalado">
+                    <div class="termo" id="termo"></div>
+                </div>
+            </div>
+        </div>
+        <div class="termo-zoom">
+            <button onclick="zoomTermometro(-1)" aria-label="Alejar"><svg class="ico"><use href="#i-zoommenos"/></svg></button>
+            <span id="termoZoomTxt">100%</span>
+            <button onclick="zoomTermometro(1)" aria-label="Acercar"><svg class="ico"><use href="#i-zoommas"/></svg></button>
+        </div>
+    </div>
+
+    <!-- ══════════ VISTA: ARCADE FRITO ══════════ -->
+    <div class="vista hidden" id="vista-arcade">
+        <div class="vista-top">
+            <div class="vista-top-fila">
+                <button class="btn-volver" onclick="cerrarVistas()"><svg class="ico"><use href="#i-flecha"/></svg> Volver</button>
+                <div class="vista-titulo">Arcade Frito</div>
+            </div>
+        </div>
+        <div class="vista-cuerpo arcade-wrap">
+            <p class="vista-intro">Salta los pepinos tocando la pantalla (o con la barra espaciadora). Cada <b>1,000</b> puntos del juego es <b>1 punto</b> para tu score.</p>
+            <canvas id="arcadeCanvas" width="320" height="140" aria-label="Juego arcade"></canvas>
+            <p class="arcade-mensaje" id="arcMensaje"></p>
+            <div class="arcade-hud">
+                <div class="hud-caja"><small>Puntos del juego</small><b id="arcPuntos">0</b></div>
+                <div class="hud-caja"><small>Para tu siguiente punto de score</small><div class="barra"><i id="arcBarra"></i></div></div>
+                <div class="hud-caja"><small>Ganados hoy (tope diario)</small><b><span id="arcHoy">0</span> / <span id="arcTope">10</span></b></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ BOTÓN FLOTANTE + PANEL DEL TICKET ══════════ -->
+    <button class="fab-wa hidden" id="fabWa" onclick="toggleCarrito()" aria-label="Ver mi ticket">
+        <img src="svg/whatsapp.svg" alt="" onerror="this.outerHTML='<svg class=&quot;ico&quot;><use href=&quot;#i-chat&quot;/></svg>'">
+        <span class="fab-badge" id="fabBadge">0</span>
+    </button>
+
+    <div class="carrito-fondo" id="carritoFondo" onclick="cerrarCarrito()"></div>
+    <aside class="carrito" id="carrito" aria-hidden="true">
+        <div class="carrito-top">
+            <button class="btn-volver" onclick="seguirExplorando()"><svg class="ico"><use href="#i-flecha"/></svg> Seguir explorando</button>
+            <button class="btn-link" onclick="vaciarCarrito()">Vaciar</button>
+        </div>
+        <h3>Tu ticket</h3>
+        <div class="carrito-scroll">
+            <div id="carritoLista"></div>
+        </div>
+        <div class="carrito-pie">
+            <div id="carritoTotales"></div>
+            <button class="btn-wa-enviar" onclick="enviarTicket()">
+                <img src="svg/whatsapp.svg" alt="" onerror="this.remove()"> Enviar por WhatsApp
+            </button>
+            <button class="btn-extra" onclick="abrirPremioExtra()"><svg class="ico"><use href="#i-destello"/></svg> ¡Quiero un premio extra!</button>
+        </div>
+    </aside>
+
+    <!-- ══════════ MODALES ══════════ -->
+
+    <!-- Confirmar ticket al regresar de WhatsApp -->
+    <div class="modal" id="modalTicket">
+        <div class="modal-content chico">
+            <button class="modal-close" onclick="closeModal('modalTicket')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title">¿Ya enviaste tu ticket?</h2>
+            <p id="ticketResumen"></p>
+            <div class="campo">
+                <label for="codigoMesInput">Código del mes</label>
+                <input type="text" id="codigoMesInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"
+                       placeholder="4 dígitos" oninput="soloNumeros(this, 4)"
+                       onkeydown="if (event.key === 'Enter') confirmarTicket(document.getElementById('btnConfirmarTicket'))" />
+                <small>Te lo damos por WhatsApp al recibir tu ticket.</small>
+            </div>
+            <div class="modal-acciones">
+                <button id="btnConfirmarTicket" onclick="confirmarTicket(this)"><svg class="ico"><use href="#i-check"/></svg> Confirmar</button>
+                <button class="btn-mini gris" onclick="closeModal('modalTicket')">Aún no</button>
+            </div>
+            <div class="modal-acciones">
+                <button class="btn-link" onclick="reenviarWhatsApp()">No se abrió WhatsApp: reenviar</button>
+                <button class="btn-link" onclick="cancelarTicketPendiente()">No lo envié: cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ¿Invertir puntos en un premio? -->
+    <div class="modal" id="modalPremio">
+        <div class="modal-content chico">
+            <button class="modal-close" onclick="closeModal('modalPremio')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-regalo"/></svg></h2>
+            <p id="premioPregunta"></p>
+            <p id="premioDetalle" style="font-size: 0.92rem;"></p>
+            <div class="modal-acciones">
+                <button onclick="confirmarPremio()">Sí, invertir</button>
+                <button class="btn-mini gris" onclick="closeModal('modalPremio')">Mejor no</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ¡Quiero un premio extra! -->
+    <div class="modal" id="modalPremioExtra">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modalPremioExtra')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-destello"/></svg> ¡Quiero un premio extra!</h2>
+            <div id="listaPremioExtra"></div>
+        </div>
+    </div>
+
+    <!-- Contraseña admin -->
+    <div class="modal" id="modalAdmin">
+        <div class="modal-content chico">
+            <button class="modal-close" onclick="closeModal('modalAdmin')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-candado"/></svg></h2>
+            <div class="campo">
+                <label for="adminPassInput">Contraseña de administrador</label>
+                <input type="password" id="adminPassInput" autocomplete="off"
+                       onkeydown="if (event.key === 'Enter') entrarAdmin(document.getElementById('btnAdmin'))" />
+            </div>
+            <div class="modal-acciones">
+                <button id="btnAdmin" onclick="entrarAdmin(this)">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Horarios -->
+    <div class="modal" id="scheduleModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('scheduleModal')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-reloj"/></svg> Horarios de Atención</h2>
+
+            <div class="faq-item">
+                <div class="faq-question"><svg class="ico"><use href="#i-calendario"/></svg> Lunes a Sábados</div>
+                <div class="faq-answer" style="max-height: none;">
+                    <strong>Horario:</strong> 8:00 AM - 10:00 PM<br>
+                    <strong>Envíos:</strong> A domicilio incluidos<br>
+                    <strong>Atención:</strong> Al cliente disponible
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question"><svg class="ico"><use href="#i-calendario"/></svg> Domingos</div>
+                <div class="faq-answer" style="max-height: none;">
+                    <strong>Horario:</strong> 12:00 PM - 6:00 PM<br>
+                    <strong>Envíos:</strong> A domicilio (+$30 MXN)<br>
+                    <strong>Atención:</strong> Al cliente disponible
+                </div>
+            </div>
+
+            <div class="bonus-box">
+                <p class="titulo"><svg class="ico"><use href="#i-destello"/></svg> ¡Bonus de Anticipación! <svg class="ico"><use href="#i-destello"/></svg></p>
+                <p>
+                    ¡Abónate <strong style="color: white;">15 puntos</strong> a tu tablero de premios por cada día que te anticipes entre tu ticket completado y tu día de entrega!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Score Frito -->
+    <div class="modal" id="scoreModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('scoreModal')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-trofeo"/></svg> Score Frito</h2>
+            <div class="faq-item">
+                <div class="faq-question">Tu Progreso Felino</div>
+                <div class="faq-answer" style="max-height: none;" id="scoreDetails">
+                    Desbloquea tu perfil para ver tus estadísticas.
+                </div>
+            </div>
+            <div class="bonus-box">
+                <p class="titulo">¡Sigue jugando y ronroneando!</p>
+                <p>Cada interacción te acerca más a premios increíbles</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal FAQ -->
+    <div class="modal" id="faqModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('faqModal')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-pregunta"/></svg> Dudas Felinas</h2>
+
+            <div id="faqList"></div>
+
+            <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 3px solid var(--rosa-chicle);">
+                <label for="faqInput" style="display: block; color: var(--rosa-claro); margin-bottom: 12px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.1rem;">
+                    ¿Tienes otra pregunta? ¡Déjala aquí!
+                </label>
+                <input type="text" id="faqInput" placeholder="Escribe tu pregunta..." style="width: 100%; min-width: 0;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Promos -->
+    <div class="modal" id="promosModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('promosModal')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title"><svg class="ico-titulo"><use href="#i-megafono"/></svg> Promos y Aventuras</h2>
+
+            <div id="promosGallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; margin: 2rem 0;">
+                <!-- Mensaje por defecto si no hay imágenes -->
+                <div id="promosPlaceholder" style="grid-column: 1 / -1; text-align: center; padding: 3rem 2rem; background: var(--gradient-section); border-radius: 25px; border: 3px dashed var(--fucsia);">
+                    <svg class="ico-titulo" style="width: 4rem; height: 4rem;"><use href="#i-regalo"/></svg>
+                    <h3 style="color: var(--fucsia); font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin: 1rem 0;">¡Espera promo muy pronto!</h3>
+                    <p style="color: var(--rosa-claro); font-size: 1.1rem; line-height: 1.6; max-width: 500px; margin: 0 auto;">
+                        Estamos preparando ofertas increíbles y aventuras mágicas para ti.
+                        <br><br>
+                        <strong style="color: white;">¡Sigue conectadx para no perderte nada!</strong>
+                    </p>
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 64, 131, 0.2); border-radius: 15px;">
+                        <p style="color: var(--rosa-claro); font-size: 0.95rem;">
+                            <strong>Tip:</strong> Las promos se actualizan cada semana
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Admin FAQ -->
+    <div class="modal" id="faqAdminModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('faqAdminModal')" aria-label="Cerrar">
+                <span></span>
+                <span></span>
+            </button>
+            <h2 class="section-title">
+                <svg class="ico-titulo"><use href="#i-candado"/></svg>
+                Admin: Preguntas de Usuarios
+            </h2>
+            <div id="userQuestions"></div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════
+        // CONFIGURACIÓN
+        // ═══════════════════════════════════════════════════════
+        // La contraseña admin, el código del mes y el código de referido de Gatita Frita
+        // YA NO VIVEN AQUÍ: están solo en el Apps Script (Code.gs), que nadie más puede ver.
+
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw0XnhuGq0_a0n4wvHXDlxKzzoQBSPB59LHre-xGoUI8csAK9THYTH08fscmbHA1TpdjQ/exec';
+        const WHATSAPP_NUMERO = '525569121206'; // 52 + 55 6912 1206
+
+        // true  = al tocar "Enviar por WhatsApp" el ticket se guarda en Sheets como "Pendiente" (con folio)
+        // false = el ticket solo se guarda cuando la persona regresa y lo confirma con el código del mes
+        const GUARDAR_PENDIENTE_AL_ENVIAR = true;
+
+        const MAX_POR_NIVEL = 20;      // unidades máximas por nivel en un ticket
+        const ARCADE_TOPE_DIARIO = 10; // solo para mostrarlo; el tope real lo aplica el Apps Script
+
+        // ═══════════════════════════════════════════════════════
+        // CATÁLOGO DE MINIJUEGOS  (EDITA AQUÍ)
+        // ═══════════════════════════════════════════════════════
+        // · Las categorías van en orden 1 → 7 (color del verde aqua al lila).
+        // · Cada minijuego: id único, categoría (cat), nombre, imagen en img/, niveles.
+        // · Cada nivel: nombre, pts (puntos de score, 50 a 1500) y dif (dificultad 0-100
+        //   para "Calcula tu nivel"). Empezanding usa un solo nivel "Unitalla".
+        // · tags: categorías extra donde también debe aparecer al filtrar (opcional).
+        // · No uses comas dentro de los nombres (en Sheets se separan con comas).
+
+        const CATEGORIAS = [
+            { id: 'deli', nombre: 'Para el deli',   color: 'var(--c1)' },
+            { id: 'emp',  nombre: 'Empezanding',    color: 'var(--c2)' },
+            { id: 'cla',  nombre: 'Clásica básica', color: 'var(--c3)' },
+            { id: 'casa', nombre: 'De la casa',     color: 'var(--c4)' },
+            { id: 'vap',  nombre: 'Vapora',         color: 'var(--c5)' },
+            { id: 'rain', nombre: 'Rainbow',        color: 'var(--c6)' },
+            { id: 'fung', nombre: 'Fungui Punqui',  color: 'var(--c7)' }
+        ];
+
+        // Categorías que NO aparecen en "Calcula tu nivel"
+        const FUERA_DE_NIVEL = ['rain', 'fung'];
+
+        const MINIJUEGOS = [
+            // 1 · Para el deli (3 programas × 3 niveles)
+            { id: 'deli-01', cat: 'deli', nombre: 'Bocado Felino', img: 'img/deli-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 120, dif: 6 }, { nombre: 'Nivel 2', pts: 240, dif: 14 }, { nombre: 'Nivel 3', pts: 380, dif: 24 } ] },
+            { id: 'deli-02', cat: 'deli', nombre: 'Antojo Nocturno', img: 'img/deli-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 180, dif: 10 }, { nombre: 'Nivel 2', pts: 320, dif: 20 }, { nombre: 'Nivel 3', pts: 480, dif: 32 } ] },
+            { id: 'deli-03', cat: 'deli', nombre: 'Mordida Mágica', img: 'img/deli-03.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 220, dif: 16 }, { nombre: 'Nivel 2', pts: 400, dif: 28 }, { nombre: 'Nivel 3', pts: 600, dif: 42 } ] },
+
+            // 2 · Empezanding (2 programas, nivel unitalla)
+            { id: 'emp-01', cat: 'emp', nombre: 'Primer Ronroneo', img: 'img/emp-01.webp', tags: [], niveles: [
+                { nombre: 'Unitalla', pts: 50, dif: 2 } ] },
+            { id: 'emp-02', cat: 'emp', nombre: 'Patita Inicial', img: 'img/emp-02.webp', tags: [], niveles: [
+                { nombre: 'Unitalla', pts: 80, dif: 4 } ] },
+
+            // 3 · Clásica básica (3 programas × 3 niveles)
+            { id: 'cla-01', cat: 'cla', nombre: 'Michi Clásico', img: 'img/cla-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 150, dif: 8 }, { nombre: 'Nivel 2', pts: 300, dif: 18 }, { nombre: 'Nivel 3', pts: 450, dif: 30 } ] },
+            { id: 'cla-02', cat: 'cla', nombre: 'Ronroneo Básico', img: 'img/cla-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 200, dif: 12 }, { nombre: 'Nivel 2', pts: 360, dif: 24 }, { nombre: 'Nivel 3', pts: 540, dif: 36 } ] },
+            { id: 'cla-03', cat: 'cla', nombre: 'Gatito Tradición', img: 'img/cla-03.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 250, dif: 15 }, { nombre: 'Nivel 2', pts: 450, dif: 30 }, { nombre: 'Nivel 3', pts: 700, dif: 45 } ] },
+
+            // 4 · De la casa (7 programas × 3 niveles)
+            { id: 'casa-01', cat: 'casa', nombre: 'Receta de la Casa', img: 'img/casa-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 300, dif: 20 }, { nombre: 'Nivel 2', pts: 550, dif: 34 }, { nombre: 'Nivel 3', pts: 800, dif: 48 } ] },
+            { id: 'casa-02', cat: 'casa', nombre: 'Secreto Frito', img: 'img/casa-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 320, dif: 22 }, { nombre: 'Nivel 2', pts: 580, dif: 36 }, { nombre: 'Nivel 3', pts: 850, dif: 50 } ] },
+            { id: 'casa-03', cat: 'casa', nombre: 'Especial GF', img: 'img/casa-03.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 350, dif: 24 }, { nombre: 'Nivel 2', pts: 620, dif: 40 }, { nombre: 'Nivel 3', pts: 900, dif: 55 } ] },
+            { id: 'casa-04', cat: 'casa', nombre: 'Casa Nocturna', img: 'img/casa-04.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 380, dif: 26 }, { nombre: 'Nivel 2', pts: 680, dif: 44 }, { nombre: 'Nivel 3', pts: 950, dif: 60 } ] },
+            { id: 'casa-05', cat: 'casa', nombre: 'Sabor de Barrio', img: 'img/casa-05.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 400, dif: 28 }, { nombre: 'Nivel 2', pts: 720, dif: 46 }, { nombre: 'Nivel 3', pts: 1000, dif: 64 } ] },
+            { id: 'casa-06', cat: 'casa', nombre: 'Hogar Felino', img: 'img/casa-06.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 420, dif: 30 }, { nombre: 'Nivel 2', pts: 760, dif: 50 }, { nombre: 'Nivel 3', pts: 1050, dif: 68 } ] },
+            { id: 'casa-07', cat: 'casa', nombre: 'Abuela Gata', img: 'img/casa-07.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 450, dif: 32 }, { nombre: 'Nivel 2', pts: 800, dif: 54 }, { nombre: 'Nivel 3', pts: 1100, dif: 72 } ] },
+
+            // 5 · Vapora (6 programas × 3 niveles)
+            { id: 'vap-01', cat: 'vap', nombre: 'Nube Lila', img: 'img/vap-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 400, dif: 35 }, { nombre: 'Nivel 2', pts: 750, dif: 55 }, { nombre: 'Nivel 3', pts: 1100, dif: 75 } ] },
+            { id: 'vap-02', cat: 'vap', nombre: 'Bruma Rosa', img: 'img/vap-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 450, dif: 38 }, { nombre: 'Nivel 2', pts: 800, dif: 58 }, { nombre: 'Nivel 3', pts: 1150, dif: 78 } ] },
+            { id: 'vap-03', cat: 'vap', nombre: 'Vapor Cósmico', img: 'img/vap-03.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 500, dif: 40 }, { nombre: 'Nivel 2', pts: 850, dif: 62 }, { nombre: 'Nivel 3', pts: 1200, dif: 82 } ] },
+            { id: 'vap-04', cat: 'vap', nombre: 'Niebla Felina', img: 'img/vap-04.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 550, dif: 44 }, { nombre: 'Nivel 2', pts: 900, dif: 66 }, { nombre: 'Nivel 3', pts: 1300, dif: 86 } ] },
+            { id: 'vap-05', cat: 'vap', nombre: 'Vaho Estelar', img: 'img/vap-05.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 600, dif: 48 }, { nombre: 'Nivel 2', pts: 1000, dif: 70 }, { nombre: 'Nivel 3', pts: 1400, dif: 92 } ] },
+            { id: 'vap-06', cat: 'vap', nombre: 'Neblina de Luna', img: 'img/vap-06.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 650, dif: 52 }, { nombre: 'Nivel 2', pts: 1050, dif: 76 }, { nombre: 'Nivel 3', pts: 1500, dif: 100 } ] },
+
+            // 6 · Rainbow (5 programas × 2 niveles)
+            { id: 'rain-01', cat: 'rain', nombre: 'Rayito de Color', img: 'img/rain-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 200, dif: 10 }, { nombre: 'Nivel 2', pts: 400, dif: 20 } ] },
+            { id: 'rain-02', cat: 'rain', nombre: 'Prisma Felino', img: 'img/rain-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 250, dif: 12 }, { nombre: 'Nivel 2', pts: 450, dif: 24 } ] },
+            { id: 'rain-03', cat: 'rain', nombre: 'Arco Mágico', img: 'img/rain-03.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 300, dif: 14 }, { nombre: 'Nivel 2', pts: 550, dif: 28 } ] },
+            { id: 'rain-04', cat: 'rain', nombre: 'Destello Pastel', img: 'img/rain-04.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 350, dif: 16 }, { nombre: 'Nivel 2', pts: 650, dif: 32 } ] },
+            { id: 'rain-05', cat: 'rain', nombre: 'Lluvia de Colores', img: 'img/rain-05.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 400, dif: 18 }, { nombre: 'Nivel 2', pts: 900, dif: 36 } ] },
+
+            // 7 · Fungui Punqui (2 programas × 3 niveles)
+            { id: 'fung-01', cat: 'fung', nombre: 'Champi Rockero', img: 'img/fung-01.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 300, dif: 30 }, { nombre: 'Nivel 2', pts: 700, dif: 60 }, { nombre: 'Nivel 3', pts: 1200, dif: 90 } ] },
+            { id: 'fung-02', cat: 'fung', nombre: 'Hongo Punketo', img: 'img/fung-02.webp', tags: [], niveles: [
+                { nombre: 'Nivel 1', pts: 350, dif: 34 }, { nombre: 'Nivel 2', pts: 750, dif: 64 }, { nombre: 'Nivel 3', pts: 1250, dif: 94 } ] }
+        ];
+
+        // ═══════════════════════════════════════════════════════
+        // PREMIOS  (EDITA AQUÍ)
+        // ═══════════════════════════════════════════════════════
+        // · Cada persona ve 3 premios según su saldo (su "nivel").
+        // · Cambian cada mes, nunca al azar: meses impares = set A, meses pares = set B.
+        // · Mezcla 70/30: en cada set, 2 premios de minijuegos (descuento o gratis)
+        //   y 1 de descuento general o accesorio gratis.
+        // · Todo cuesta puntos. Al canjear se descuentan cuando el ticket se confirma.
+
+        const NIVELES_SALDO = [
+            { id: 0, nombre: 'Gatitx',         min: 0 },
+            { id: 1, nombre: 'Gatx Frita',     min: 600 },
+            { id: 2, nombre: 'Gata Estelar',   min: 1800 },
+            { id: 3, nombre: 'Leyenda Felina', min: 4500 }
+        ];
+
+        // tipo: 'minijuego' (descuento en minijuego) · 'gratis' (minijuego gratis) · 'descuento' · 'accesorio'
+        const PREMIOS = [
+            // Nivel 0 · Gatitx
+            { id: 'p0a1', nivel: 0, set: 'A', tipo: 'minijuego', nombre: '15% en un Empezanding', costo: 250 },
+            { id: 'p0a2', nivel: 0, set: 'A', tipo: 'gratis',    nombre: 'Patita Inicial gratis', costo: 450 },
+            { id: 'p0a3', nivel: 0, set: 'A', tipo: 'accesorio', nombre: 'Sticker GF gratis', costo: 300 },
+            { id: 'p0b1', nivel: 0, set: 'B', tipo: 'minijuego', nombre: '10% en un Clásica básica', costo: 300 },
+            { id: 'p0b2', nivel: 0, set: 'B', tipo: 'gratis',    nombre: 'Primer Ronroneo gratis', costo: 400 },
+            { id: 'p0b3', nivel: 0, set: 'B', tipo: 'descuento', nombre: '5% en tu siguiente ticket', costo: 350 },
+            // Nivel 1 · Gatx Frita
+            { id: 'p1a1', nivel: 1, set: 'A', tipo: 'minijuego', nombre: '20% en un Para el deli', costo: 700 },
+            { id: 'p1a2', nivel: 1, set: 'A', tipo: 'gratis',    nombre: 'Clásica básica Nivel 1 gratis', costo: 1200 },
+            { id: 'p1a3', nivel: 1, set: 'A', tipo: 'accesorio', nombre: 'Pin GF gratis', costo: 800 },
+            { id: 'p1b1', nivel: 1, set: 'B', tipo: 'minijuego', nombre: '25% en un Clásica básica', costo: 900 },
+            { id: 'p1b2', nivel: 1, set: 'B', tipo: 'gratis',    nombre: 'Bocado Felino Nivel 1 gratis', costo: 1000 },
+            { id: 'p1b3', nivel: 1, set: 'B', tipo: 'descuento', nombre: '10% en tu siguiente ticket', costo: 1100 },
+            // Nivel 2 · Gata Estelar
+            { id: 'p2a1', nivel: 2, set: 'A', tipo: 'minijuego', nombre: '30% en un De la casa', costo: 2000 },
+            { id: 'p2a2', nivel: 2, set: 'A', tipo: 'gratis',    nombre: 'Para el deli Nivel 2 gratis', costo: 2600 },
+            { id: 'p2a3', nivel: 2, set: 'A', tipo: 'accesorio', nombre: 'Llavero GF gratis', costo: 1900 },
+            { id: 'p2b1', nivel: 2, set: 'B', tipo: 'gratis',    nombre: 'Rainbow Nivel 1 gratis', costo: 2200 },
+            { id: 'p2b2', nivel: 2, set: 'B', tipo: 'gratis',    nombre: 'Clásica básica Nivel 2 gratis', costo: 3000 },
+            { id: 'p2b3', nivel: 2, set: 'B', tipo: 'descuento', nombre: '15% en tu siguiente ticket', costo: 2500 },
+            // Nivel 3 · Leyenda Felina
+            { id: 'p3a1', nivel: 3, set: 'A', tipo: 'gratis',    nombre: 'De la casa Nivel 2 gratis', costo: 5200 },
+            { id: 'p3a2', nivel: 3, set: 'A', tipo: 'gratis',    nombre: 'Vapora Nivel 1 gratis', costo: 6500 },
+            { id: 'p3a3', nivel: 3, set: 'A', tipo: 'accesorio', nombre: 'Tote bag GF gratis', costo: 4600 },
+            { id: 'p3b1', nivel: 3, set: 'B', tipo: 'minijuego', nombre: '50% en un Vapora', costo: 5000 },
+            { id: 'p3b2', nivel: 3, set: 'B', tipo: 'gratis',    nombre: 'De la casa Nivel 3 gratis', costo: 8000 },
+            { id: 'p3b3', nivel: 3, set: 'B', tipo: 'descuento', nombre: '20% en tu siguiente ticket', costo: 6000 }
+        ];
+
+        const TIPO_PREMIO = { minijuego: 'Descuento en minijuego', gratis: 'Minijuego gratis', descuento: 'Descuento', accesorio: 'Accesorio gratis' };
+        const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+        const CAT = {};
+        CATEGORIAS.forEach((c, i) => { CAT[c.id] = Object.assign({ idx: i }, c); });
+        const MJ = {};
+        MINIJUEGOS.forEach(m => { MJ[m.id] = m; });
+
+        // ═══════════════════════════════════════════════════════
+        // ESTADO
+        // ═══════════════════════════════════════════════════════
+
+        let currentPlayer = null;      // { id, score, descuentos, premios, credimiau, friendCode, cumple, nombre }
+        let carrito = { items: {}, premios: [] };
+        let ticketPendiente = null;
+        let arcadeHoy = 0;
+        let filtroGaleria = 'todas';
+        let premioEnEspera = null;
+        let referidoValido = '';
+
+        let isAdmin = false;
+        let adminPass = '';
+        let adminUsuarios = [];
+        let adminCambios = {};
+        let admIter = [];
+        let admIterCargado = false;
+        let intentosAdmin = 0;
+
+        let userQuestions = [];
+        let altGrPressed = false;
+        let shiftPressed = false;
+        const rateLimits = {};
+
+        // ═══════════════════════════════════════════════════════
+        // UTILIDADES
+        // ═══════════════════════════════════════════════════════
+
+        const $ = id => document.getElementById(id);
+        const ico = (n, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+        const fmt = n => Number(n || 0).toLocaleString('es-MX');
+        const pad = n => String(n).padStart(2, '0');
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // Fecha y hora de la Ciudad de México (no la del celular)
+        function ahoraCDMX() {
+            const partes = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(new Date());
+            const g = t => Number(partes.find(p => p.type === t).value);
+            return { y: g('year'), m: g('month'), d: g('day') };
+        }
+
+        function lista(txt) {
+            return String(txt || '').split(',').map(s => s.trim()).filter(s => s && !/^sin (premios|descuentos)$/i.test(s));
+        }
+
+        function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+        function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+        const kCarrito = () => 'gf_carrito_' + currentPlayer.id;
+        const kTicket = () => 'gf_ticket_' + currentPlayer.id;
+
+        function soloNumeros(input, max) {
+            input.value = input.value.replace(/\D/g, '').slice(0, max);
+        }
+
+        function mascaraFecha(input) {
+            const d = input.value.replace(/\D/g, '').slice(0, 8);
+            let s = d.slice(0, 2);
+            if (d.length > 2) s += '/' + d.slice(2, 4);
+            if (d.length > 4) s += '/' + d.slice(4);
+            input.value = s;
+        }
+
+        function fechaValida(s) {
+            const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+            if (!m) return false;
+            const d = +m[1], mo = +m[2], y = +m[3];
+            const f = new Date(y, mo - 1, d);
+            return f.getFullYear() === y && f.getMonth() === mo - 1 && f.getDate() === d && y >= 1930 && y <= new Date().getFullYear();
+        }
+
+        // Deshabilita el botón mientras se espera al servidor
+        async function conCarga(btn, fn) {
+            if (btn) { btn.disabled = true; btn.dataset.txt = btn.innerHTML; btn.innerHTML = 'Un momento…'; }
+            try { return await fn(); }
+            finally { if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.txt; } }
+        }
+
+        function checkRateLimit(userId) {
+            const ahora = Date.now();
+            const limite = rateLimits[userId] || { count: 0, time: ahora };
+            if (ahora - limite.time > 60000) {
+                limite.count = 0;
+                limite.time = ahora;
+            }
+            if (limite.count >= 10) return false;
+            limite.count++;
+            rateLimits[userId] = limite;
+            return true;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // SERVIDOR (Apps Script)
+        // ═══════════════════════════════════════════════════════
+
+        // Sin internet: lanza error ("No hay conexión").
+        // El servidor responde algo que no es JSON (p. ej. el Apps Script viejo): devuelve sin_respuesta.
+        async function api(accion, datos = {}) {
+            const res = await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(Object.assign({ accion }, datos))
+            });
+            const cuerpo = await res.text();
+            try {
+                return JSON.parse(cuerpo);
+            } catch (e) {
+                return { ok: false, error: 'sin_respuesta' };
+            }
+        }
+
+        const ERRORES = {
+            no_encontrado: 'Ese ID no está registrado',
+            ya_existe: 'Ese ID ya tiene cuenta. Entra con él en "Entrar".',
+            codigo_invalido: 'Ese código de referido no existe',
+            codigo_mes: 'El código del mes no es correcto',
+            saldo_insuficiente: 'No te alcanzan los puntos para ese premio',
+            folio: 'El folio del ticket no es válido',
+            folio_duplicado: 'Ese folio ya existe. Cancela y vuelve a enviar tu ticket.',
+            cancelado: 'Ese ticket fue cancelado',
+            id_invalido: 'Tu ID debe tener 10 dígitos',
+            nombre_invalido: 'Tu nombre debe tener al menos 2 letras',
+            cumple_invalido: 'Escribe tu cumpleaños como DD/MM/AAAA',
+            password: 'Contraseña incorrecta',
+            servidor: 'Error en el servidor. Intenta de nuevo.',
+            sin_respuesta: 'El servidor no respondió bien. Revisa que pegaste el Code.gs nuevo y publicaste una nueva versión (guía, parte 4).'
+        };
+
+        function textoError(r) {
+            return (r && ERRORES[r.error]) || 'Algo salió mal. Intenta de nuevo.';
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // ACCESO Y REGISTRO
+        // ═══════════════════════════════════════════════════════
+
+        function mostrarTabAcceso(cual) {
+            $('tabEntrar').classList.toggle('activo', cual === 'entrar');
+            $('tabNuevo').classList.toggle('activo', cual === 'nuevo');
+            $('panelEntrar').classList.toggle('hidden', cual !== 'entrar');
+            $('panelNuevo').classList.toggle('hidden', cual !== 'nuevo');
+            if (cual === 'nuevo') pasoRegistro(referidoValido ? 2 : 1);
+        }
+
+        function pasoRegistro(n) {
+            $('regPaso1').classList.toggle('hidden', n !== 1);
+            $('regPaso2').classList.toggle('hidden', n !== 2);
+            if (n === 1) referidoValido = '';
+        }
+
+        async function unlockProfile(btn) {
+            const id = $('playerIdInput').value.replace(/\D/g, '');
+            if (id.length !== 10) return showNotification('Tu ID debe tener 10 dígitos', false, 'error');
+            if (!checkRateLimit(id)) return showNotification('Demasiados intentos. Espera 1 minuto.', false, 'error');
+
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('login', { id });
+                    if (!r.ok) return showNotification(textoError(r), false, 'error');
+                    entrar(r.usuario, r.arcadeHoy);
+                    showNotification('¡Bienvenidx ' + r.usuario.nombre + '!', false, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor. Intenta de nuevo.', false, 'error');
+                }
+            });
+        }
+
+        async function validarCodigoReferido(btn) {
+            const codigo = $('regCodigo').value.trim().toUpperCase().replace(/\s/g, '');
+            if (codigo.length < 4) return showNotification('Escribe tu código de referido', false, 'error');
+
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('validarReferido', { codigo });
+                    if (!r.ok) return showNotification(textoError(r), false, 'error');
+                    $('regDe').textContent = r.de;
+                    pasoRegistro(2);
+                    referidoValido = codigo;
+                    $('regId').focus();
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor. Intenta de nuevo.', false, 'error');
+                }
+            });
+        }
+
+        async function registrarme(btn) {
+            const id = $('regId').value.replace(/\D/g, '');
+            const nombre = $('regNombre').value.trim();
+            const cumple = $('regCumple').value.trim();
+
+            if (!referidoValido) return pasoRegistro(1);
+            if (id.length !== 10) return showNotification('Tu ID debe tener 10 dígitos', false, 'error');
+            if (nombre.length < 2) return showNotification('Tu nombre debe tener al menos 2 letras', false, 'error');
+            if (!fechaValida(cumple)) return showNotification('Escribe tu cumpleaños como DD/MM/AAAA', false, 'error');
+
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('registrar', { id, nombre, cumple, referido: referidoValido });
+                    if (!r.ok) {
+                        showNotification(textoError(r), false, 'error');
+                        if (r.error === 'ya_existe') {
+                            mostrarTabAcceso('entrar');
+                            $('playerIdInput').value = id;
+                        }
+                        if (r.error === 'codigo_invalido') pasoRegistro(1);
+                        return;
+                    }
+                    referidoValido = '';
+                    entrar(r.usuario, 0);
+                    showNotification('¡Listo! Ya eres parte de Gatitxs Gaming', false, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor. Intenta de nuevo.', false, 'error');
+                }
+            });
+        }
+
+        function entrar(usuario, hoyArcade) {
+            currentPlayer = usuario;
+            arcadeHoy = hoyArcade || 0;
+            lsSet('gf_sesion', { id: usuario.id });
+
+            carrito = lsGet(kCarrito()) || { items: {}, premios: [] };
+            if (!carrito.items) carrito.items = {};
+            if (!carrito.premios) carrito.premios = [];
+            // Quita del carrito minijuegos que ya no existan en el catálogo
+            Object.keys(carrito.items).forEach(k => {
+                const [mid, i] = k.split('|');
+                if (!MJ[mid] || !MJ[mid].niveles[+i]) delete carrito.items[k];
+            });
+            ticketPendiente = lsGet(kTicket());
+
+            $('loginSection').classList.add('hidden');
+            $('unlockedContent').classList.remove('hidden');
+            $('greeting').classList.remove('hidden');
+            $('menuBtn').classList.add('active');
+            $('loginEstado').textContent = '';
+
+            loadPlayerData(true);
+            actualizarFab();
+            if (ticketPendiente) setTimeout(abrirModalTicket, 900);
+        }
+
+        function logout() {
+            cerrarVistas();
+            cerrarCarrito();
+            cerrarMenu();
+            lsDel('gf_sesion');
+            currentPlayer = null;
+            carrito = { items: {}, premios: [] };
+            ticketPendiente = null;
+            $('unlockedContent').classList.add('hidden');
+            $('loginSection').classList.remove('hidden');
+            $('greeting').classList.add('hidden');
+            $('menuBtn').classList.remove('active');
+            $('playerIdInput').value = '';
+            actualizarFab();
+            showNotification('¡Hasta pronto!');
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // TABLERO DEL JUGADOR
+        // ═══════════════════════════════════════════════════════
+
+        function loadPlayerData(animar = true) {
+            if (!currentPlayer) return;
+            const u = currentPlayer;
+
+            if (animar) animateScore(0, u.score);
+            else $('scoreDisplay').textContent = fmt(u.score);
+
+            $('greetingName').textContent = 'Holi ' + u.nombre + '!';
+            $('greetingCode').innerHTML = 'Comparte tu código de amigx <span class="codigo-amigo">' + esc(u.friendCode) + '</span>';
+
+            renderPremiosMagicos();
+            renderDescuentos();
+            $('credimiauAmount').textContent = u.credimiau || '0';
+
+            $('profileId').value = u.id;
+            $('profileName').value = u.nombre;
+            $('profileFriendCode').value = u.friendCode;
+            $('profileScore').value = fmt(u.score) + ' pts';
+            $('profileBirthday').value = u.cumple || '';
+            $('profileBirthday').disabled = !!u.cumple;
+            $('profileActivePrizes').value = (lista(u.premios).length + lista(u.descuentos).length) + ' premios';
+        }
+
+        let animScoreId = 0;
+        function animateScore(desde, hasta, rapido = false) {
+            const el = $('scoreDisplay');
+            const id = ++animScoreId;
+            const dur = rapido ? 1600 : 2000;
+            const t0 = performance.now();
+            function paso(t) {
+                if (id !== animScoreId) return;
+                const p = Math.min(1, (t - t0) / dur);
+                const e = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(Math.round(desde + (hasta - desde) * e));
+                if (p < 1) requestAnimationFrame(paso);
+            }
+            requestAnimationFrame(paso);
+        }
+
+        // Contador rápido + chispas al confirmar un ticket
+        function festejarScore(antes, despues) {
+            const sec = $('scoreSection');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            animScoreId++;
+            $('scoreDisplay').textContent = fmt(antes);
+
+            setTimeout(() => {
+                animateScore(antes, despues, true);
+                const delta = despues - antes;
+
+                const d = document.createElement('div');
+                d.className = 'score-delta' + (delta < 0 ? ' negativo' : '');
+                d.textContent = (delta >= 0 ? '+' : '−') + fmt(Math.abs(delta)) + ' pts';
+                sec.appendChild(d);
+                setTimeout(() => d.remove(), 2000);
+
+                for (let i = 0; i < 16; i++) {
+                    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    s.setAttribute('class', 'chispa');
+                    s.innerHTML = '<use href="#i-destello"/>';
+                    const ang = (i / 16) * Math.PI * 2;
+                    s.style.setProperty('--dx', Math.cos(ang) * 150 + 'px');
+                    s.style.setProperty('--dy', Math.sin(ang) * 110 + 'px');
+                    sec.appendChild(s);
+                    setTimeout(() => s.remove(), 1200);
+                }
+
+                $('scoreDisplay').classList.add('festejo');
+                setTimeout(() => $('scoreDisplay').classList.remove('festejo'), 1900);
+            }, 500);
+        }
+
+        function togglePrize(header) {
+            const content = header.nextElementSibling;
+            const isOpen = content.classList.contains('open');
+            document.querySelectorAll('.prize-content').forEach(c => c.classList.remove('open'));
+            if (!isOpen) content.classList.add('open');
+        }
+
+        // ── Premios mágicos: 3 según el saldo, rotan cada mes ──
+
+        function nivelDeSaldo(saldo) {
+            let n = NIVELES_SALDO[0];
+            NIVELES_SALDO.forEach(x => { if (saldo >= x.min) n = x; });
+            return n;
+        }
+
+        function premiosDelMes() {
+            const nivel = nivelDeSaldo(currentPlayer.score);
+            const { m } = ahoraCDMX();
+            const set = m % 2 === 1 ? 'A' : 'B';
+            return { nivel, ofertas: PREMIOS.filter(p => p.nivel === nivel.id && p.set === set) };
+        }
+
+        const costoPremios = lst => (lst || []).reduce((a, p) => a + p.costo, 0);
+
+        function saldoDisponible() {
+            return currentPlayer.score - costoPremios(carrito.premios) - (ticketPendiente ? ticketPendiente.costoPremios : 0);
+        }
+
+        function renderPremiosMagicos() {
+            if (!currentPlayer) return;
+            const { nivel, ofertas } = premiosDelMes();
+            const { m } = ahoraCDMX();
+            const disp = saldoDisponible();
+
+            let html = `<div class="nivel-saldo">Tu nivel: <b>${esc(nivel.nombre)}</b> · premios de ${MESES_LARGOS[m - 1]}</div>`;
+            html += ofertas.map(p => {
+                const enTicket = carrito.premios.some(x => x.id === p.id);
+                const falta = p.costo - disp;
+                const boton = enTicket
+                    ? `<button class="btn-mini gris" onclick="quitarPremio('${p.id}')">Quitar del ticket</button>`
+                    : `<button class="btn-mini" ${falta > 0 ? 'disabled' : ''} onclick="pedirPremio('${p.id}')">Canjear</button>`;
+                return `<div class="prize-item premio-oferta">
+                    <span class="premio-tipo">${TIPO_PREMIO[p.tipo]}</span>
+                    <b>${esc(p.nombre)}</b>
+                    <div class="premio-fila"><span class="premio-costo">${fmt(p.costo)} pts</span>${boton}</div>
+                    ${!enTicket && falta > 0 ? `<span class="premio-falta">Te faltan ${fmt(falta)} pts</span>` : ''}
+                </div>`;
+            }).join('');
+
+            const asignados = lista(currentPlayer.premios);
+            if (asignados.length) {
+                html += '<div class="sub-lista">Tus premios mágicos</div>' + asignados.map(x => `<div class="prize-item">${esc(x)}</div>`).join('');
+            }
+            $('magicalPrizes').innerHTML = html;
+        }
+
+        // ── Premios fritos: lo que ya tienes + lo que está por confirmar ──
+
+        function renderDescuentos() {
+            if (!currentPlayer) return;
+            const porConfirmar = carrito.premios.map(p => p.nombre)
+                .concat(ticketPendiente ? ticketPendiente.premios.map(p => p.nombre + ' · ' + ticketPendiente.folio) : [])
+                .map(x => `<div class="prize-item por-confirmar">${esc(x)} <span>(por confirmar)</span></div>`);
+            const propios = lista(currentPlayer.descuentos).map(x => `<div class="prize-item">${esc(x)}</div>`);
+            const todos = porConfirmar.concat(propios);
+            $('fritosDiscounts').innerHTML = todos.length ? todos.join('') : '<div class="prize-item vacio">Aún no tienes premios fritos</div>';
+        }
+
+        function pedirPremio(id) {
+            const p = PREMIOS.find(x => x.id === id);
+            if (!p || !currentPlayer) return;
+            if (ticketPendiente) {
+                showNotification('Primero confirma tu ticket ' + ticketPendiente.folio, false, 'error');
+                abrirModalTicket();
+                return;
+            }
+            const disp = saldoDisponible();
+            if (p.costo > disp) return showNotification('Aún no te alcanzan los puntos para ese premio', false, 'error');
+
+            premioEnEspera = p;
+            $('premioPregunta').innerHTML = `¿Invertir <b>${fmt(p.costo)} puntos</b> en <b>${esc(p.nombre)}</b>?`;
+            $('premioDetalle').textContent = `Se agrega a tu ticket y a tus Premios Fritos. Los puntos se descuentan cuando confirmes tu ticket. Te quedarían ${fmt(disp - p.costo)} pts.`;
+            abrirModal('modalPremio');
+        }
+
+        function confirmarPremio() {
+            const p = premioEnEspera;
+            if (!p) return;
+            carrito.premios.push({ id: p.id, nombre: p.nombre, costo: p.costo, tipo: p.tipo });
+            guardarCarrito();
+            premioEnEspera = null;
+            closeModal('modalPremio');
+            renderTodo(true);
+            showNotification('Premio agregado a tu ticket', false, 'ok');
+        }
+
+        function quitarPremio(id) {
+            carrito.premios = carrito.premios.filter(x => x.id !== id);
+            guardarCarrito();
+            renderTodo();
+        }
+
+        function saveProfile(btn) {
+            if (!currentPlayer) return;
+            if (!checkRateLimit(currentPlayer.id)) return showNotification('Demasiados intentos. Espera 1 minuto.', false, 'error');
+
+            const nombre = $('profileName').value.trim();
+            const cumple = $('profileBirthday').value.trim();
+            if (nombre.length < 2 || nombre.length > 30) return showNotification('Tu nombre debe tener de 2 a 30 caracteres', false, 'error');
+            if (!currentPlayer.cumple && cumple && !fechaValida(cumple)) return showNotification('Escribe tu cumpleaños como DD/MM/AAAA', false, 'error');
+
+            return conCarga(btn, async () => {
+                try {
+                    const r = await api('perfil', { id: currentPlayer.id, nombre, cumple });
+                    if (!r.ok) return showNotification(textoError(r), false, 'error');
+                    currentPlayer = r.usuario;
+                    loadPlayerData(false);
+                    showNotification('¡Cambios guardados!', false, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor. Intenta de nuevo.', false, 'error');
+                }
+            });
+        }
+
+        function copiarCodigo() {
+            const c = currentPlayer && currentPlayer.friendCode;
+            if (!c) return;
+            const aviso = () => showNotification('Tu código es ' + c);
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(c).then(() => showNotification('Código ' + c + ' copiado', false, 'ok')).catch(aviso);
+            } else {
+                aviso();
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // VISTAS A PANTALLA COMPLETA
+        // ═══════════════════════════════════════════════════════
+
+        const VISTAS = ['galeria', 'nivel', 'arcade'];
+
+        function abrirVista(cual) {
+            if (!currentPlayer) return;
+            cerrarMenu();
+            cerrarCarrito();
+            if (cual !== 'arcade') detenerArcade();
+            VISTAS.forEach(v => $('vista-' + v).classList.toggle('hidden', v !== cual));
+            document.body.classList.add('con-vista');
+            $('vista-' + cual).scrollTop = 0;
+            if (cual === 'galeria') renderGaleria();
+            if (cual === 'nivel') renderTermometro();
+            if (cual === 'arcade') prepararArcade();
+        }
+
+        function cerrarVistas() {
+            VISTAS.forEach(v => $('vista-' + v).classList.add('hidden'));
+            document.body.classList.remove('con-vista');
+            detenerArcade();
+        }
+
+        const vistaAbierta = v => !$('vista-' + v).classList.contains('hidden');
+
+        // ═══════════════════════════════════════════════════════
+        // GALERÍA DE MINIJUEGOS
+        // ═══════════════════════════════════════════════════════
+
+        function renderChips() {
+            $('chipsGaleria').innerHTML =
+                `<button class="chip ${filtroGaleria === 'todas' ? 'activo' : ''}" style="--cc: var(--rosa-claro)" onclick="filtrarGaleria('todas')">Todas</button>` +
+                CATEGORIAS.map((c, i) =>
+                    `<button class="chip ${filtroGaleria === c.id ? 'activo' : ''}" style="--cc: ${c.color}" onclick="filtrarGaleria('${c.id}')">${i + 1}. ${esc(c.nombre)}</button>`
+                ).join('');
+        }
+
+        function filtrarGaleria(f) {
+            filtroGaleria = f;
+            renderGaleria();
+            $('vista-galeria').scrollTop = 0;
+        }
+
+        function renderGaleria() {
+            renderChips();
+            const cats = filtroGaleria === 'todas' ? CATEGORIAS : CATEGORIAS.filter(c => c.id === filtroGaleria);
+            $('galeriaCuerpo').innerHTML = cats.map(c => {
+                const juegos = MINIJUEGOS.filter(m => m.cat === c.id || (filtroGaleria !== 'todas' && (m.tags || []).includes(c.id)));
+                return `<section class="grupo" style="--cc: ${c.color}">
+                    <div class="grupo-head"><h3>${CAT[c.id].idx + 1}. ${esc(c.nombre)}</h3><span class="grupo-num">${juegos.length} minijuegos</span></div>
+                    <div class="mj-grid">${juegos.map(tarjeta).join('')}</div>
+                </section>`;
+            }).join('');
+        }
+
+        function tarjeta(m) {
+            const c = CAT[m.cat];
+            const niveles = m.niveles.map((n, i) => {
+                const k = m.id + '|' + i;
+                const q = carrito.items[k] || 0;
+                return `<div class="mj-nivel">
+                    <span class="mj-nivel-n">${esc(n.nombre)}</span>
+                    <span class="mj-pts">${fmt(n.pts)} pts</span>
+                    <div class="qty">
+                        <button type="button" aria-label="Quitar uno" onclick="cambiarCantidad('${m.id}', ${i}, -1)">${ico('menos')}</button>
+                        <output data-q="${k}" class="${q ? 'con' : ''}">${q}</output>
+                        <button type="button" class="mas" aria-label="Agregar uno" onclick="cambiarCantidad('${m.id}', ${i}, 1)">${ico('mas')}</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return `<article class="mj-card" style="--cc: ${c.color}">
+                <div class="mj-poster">
+                    <span class="mj-poster-fb">${esc(m.nombre)}</span>
+                    <img src="${esc(m.img)}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="mj-body">
+                    <div class="mj-nombre"><span>${esc(m.nombre)}</span><span class="mj-cat">${esc(c.nombre)}</span></div>
+                    <div class="mj-niveles">${niveles}</div>
+                </div>
+            </article>`;
+        }
+
+        function cambiarCantidad(mid, i, delta) {
+            if (!currentPlayer) return;
+            const k = mid + '|' + i;
+            const actual = carrito.items[k] || 0;
+            const q = Math.max(0, Math.min(MAX_POR_NIVEL, actual + delta));
+            if (q === actual) {
+                if (delta > 0) showNotification('Máximo ' + MAX_POR_NIVEL + ' por nivel');
+                return;
+            }
+            const estabaVacio = unidadesCarrito() === 0;
+            if (q) carrito.items[k] = q;
+            else delete carrito.items[k];
+            guardarCarrito();
+
+            document.querySelectorAll(`[data-q="${k}"]`).forEach(o => {
+                o.textContent = q;
+                o.classList.toggle('con', q > 0);
+            });
+            renderCarrito();
+            actualizarFab(estabaVacio && delta > 0);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // TICKET (panel lateral + botón flotante)
+        // ═══════════════════════════════════════════════════════
+
+        function guardarCarrito() {
+            if (currentPlayer) lsSet(kCarrito(), carrito);
+        }
+
+        function unidadesCarrito() {
+            return Object.values(carrito.items).reduce((a, b) => a + b, 0) + carrito.premios.length;
+        }
+
+        function itemsDelCarrito() {
+            const out = [];
+            MINIJUEGOS.forEach(m => m.niveles.forEach((n, i) => {
+                const k = m.id + '|' + i;
+                const q = carrito.items[k];
+                if (q) out.push({ key: k, catId: m.cat, cat: CAT[m.cat].nombre, nombre: m.nombre, nivel: n.nombre, qty: q, pts: n.pts });
+            }));
+            return out.sort((a, b) => CAT[a.catId].idx - CAT[b.catId].idx);
+        }
+
+        function renderCarrito() {
+            if (!currentPlayer) return;
+            const items = itemsDelCarrito();
+            const suma = items.reduce((a, x) => a + x.pts * x.qty, 0);
+            const costo = costoPremios(carrito.premios);
+            let html = '';
+
+            if (ticketPendiente) {
+                html += `<div class="aviso-pendiente">${ico('reloj')}<div><b>Ticket ${esc(ticketPendiente.folio)} por confirmar</b><br>
+                    <button class="btn-mini" onclick="abrirModalTicket()">Confirmar ahora</button></div></div>`;
+            }
+
+            if (!items.length && !carrito.premios.length) {
+                html += '<p class="c-vacio">Tu ticket está vacío.<br>Suma minijuegos con el botón + en la galería.</p>';
+            }
+
+            let catActual = '';
+            items.forEach(x => {
+                if (x.catId !== catActual) {
+                    catActual = x.catId;
+                    html += `<div class="c-cat" style="--cc: ${CAT[x.catId].color}">${esc(x.cat)}</div>`;
+                }
+                const [mid, i] = x.key.split('|');
+                html += `<div class="c-fila">
+                    <div class="c-info"><div class="c-nombre">${esc(x.nombre)}</div><div class="c-sub">${esc(x.nivel)} · ${fmt(x.pts)} pts c/u</div></div>
+                    <div class="qty qty-chica">
+                        <button type="button" aria-label="Quitar uno" onclick="cambiarCantidad('${mid}', ${i}, -1)">${ico('menos')}</button>
+                        <output data-q="${x.key}" class="con">${x.qty}</output>
+                        <button type="button" class="mas" aria-label="Agregar uno" onclick="cambiarCantidad('${mid}', ${i}, 1)">${ico('mas')}</button>
+                    </div>
+                    <div class="c-pts">${fmt(x.pts * x.qty)} pts</div>
+                </div>`;
+            });
+
+            if (carrito.premios.length) {
+                html += '<div class="c-cat" style="--cc: var(--fucsia)">Premios canjeados</div>';
+                html += carrito.premios.map(p => `<div class="c-fila">
+                    <div class="c-info"><div class="c-nombre">${esc(p.nombre)}</div><button class="btn-link" onclick="quitarPremio('${p.id}')">Quitar</button></div>
+                    <div class="c-pts menos">−${fmt(p.costo)} pts</div>
+                </div>`).join('');
+            }
+
+            $('carritoLista').innerHTML = html;
+            $('carritoTotales').innerHTML =
+                `<div class="c-total"><span>Minijuegos</span><span>${fmt(suma)} pts</span></div>` +
+                (costo ? `<div class="c-total"><span>Premios</span><span>−${fmt(costo)} pts</span></div>` : '') +
+                `<div class="c-total grande"><span>Total del ticket</span><span>${fmt(suma - costo)} pts</span></div>`;
+        }
+
+        function actualizarFab(pop = false) {
+            const fab = $('fabWa');
+            if (!currentPlayer) { fab.classList.add('hidden'); return; }
+            const unidades = unidadesCarrito();
+            fab.classList.toggle('hidden', !(unidades > 0 || ticketPendiente));
+            $('fabBadge').textContent = (ticketPendiente && !unidades) ? '!' : unidades;
+            if (pop) {
+                fab.classList.remove('pop');
+                void fab.offsetWidth;
+                fab.classList.add('pop');
+            }
+        }
+
+        function renderTodo(pop = false) {
+            renderPremiosMagicos();
+            renderDescuentos();
+            renderCarrito();
+            actualizarFab(pop);
+            if (vistaAbierta('galeria')) renderGaleria();
+        }
+
+        function toggleCarrito() {
+            $('carrito').classList.contains('abierto') ? cerrarCarrito() : abrirCarrito();
+        }
+
+        function abrirCarrito() {
+            renderCarrito();
+            $('carrito').classList.add('abierto');
+            $('carrito').setAttribute('aria-hidden', 'false');
+            $('carritoFondo').classList.add('visible');
+        }
+
+        function cerrarCarrito() {
+            $('carrito').classList.remove('abierto');
+            $('carrito').setAttribute('aria-hidden', 'true');
+            $('carritoFondo').classList.remove('visible');
+        }
+
+        function seguirExplorando() {
+            cerrarCarrito();
+            if (!vistaAbierta('galeria')) abrirVista('galeria');
+        }
+
+        function vaciarCarrito() {
+            if (!unidadesCarrito()) return;
+            if (!confirm('¿Vaciar tu ticket?')) return;
+            carrito = { items: {}, premios: [] };
+            guardarCarrito();
+            renderTodo();
+        }
+
+        // ── Enviar por WhatsApp ──
+
+        function generarFolio() {
+            const { y, m } = ahoraCDMX();
+            const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const r = new Uint32Array(4);
+            crypto.getRandomValues(r);
+            return `GF-${String(y).slice(-2)}${pad(m)}-${Array.from(r, n => abc[n % abc.length]).join('')}`;
+        }
+
+        function construirMensaje(t) {
+            const L = [];
+            L.push('*Ticket Gatitxs Gaming*');
+            L.push('Folio: ' + t.folio);
+            L.push('');
+            L.push('*1. Fecha:* ' + t.fecha);
+            L.push('*2. ID:* ' + currentPlayer.id);
+            L.push('*3. Nombre:* ' + currentPlayer.nombre);
+            L.push('');
+            L.push('*4. Minijuegos:*');
+            if (t.items.length) t.items.forEach(x => L.push(`- ${x.cat} · ${x.nombre} · ${x.nivel} x${x.qty}: ${fmt(x.pts * x.qty)} pts`));
+            else L.push('- Ninguno');
+            L.push('Suma de minijuegos: ' + fmt(t.sumaMinijuegos) + ' pts');
+            L.push('');
+            L.push('*5. Premios canjeados:*');
+            if (t.premios.length) t.premios.forEach(p => L.push(`- ${p.nombre}: -${fmt(p.costo)} pts`));
+            else L.push('- Ninguno');
+            L.push('');
+            L.push('*6. Total de puntos del ticket:* ' + fmt(t.total) + ' pts');
+            return L.join('\n');
+        }
+
+        // Solo lo que necesita el servidor
+        function datosTicket(t) {
+            return {
+                folio: t.folio,
+                items: t.items.map(x => ({ cat: x.cat, nombre: x.nombre, nivel: x.nivel, qty: x.qty, pts: x.pts })),
+                premios: t.premios.map(p => ({ nombre: p.nombre, costo: p.costo }))
+            };
+        }
+
+        function enviarTicket() {
+            if (!currentPlayer) return;
+            if (ticketPendiente) {
+                showNotification('Primero confirma o cancela tu ticket ' + ticketPendiente.folio, false, 'error');
+                abrirModalTicket();
+                return;
+            }
+            const items = itemsDelCarrito();
+            if (!items.length && !carrito.premios.length) return showNotification('Agrega al menos un minijuego a tu ticket', false, 'error');
+
+            const costo = costoPremios(carrito.premios);
+            if (costo > currentPlayer.score) return showNotification('No te alcanzan los puntos para esos premios', false, 'error');
+
+            const { y, m, d } = ahoraCDMX();
+            const suma = items.reduce((a, x) => a + x.pts * x.qty, 0);
+            const t = {
+                folio: generarFolio(),
+                fecha: `${pad(d)}/${pad(m)}/${y}`,
+                items,
+                premios: carrito.premios.slice(),
+                sumaMinijuegos: suma,
+                costoPremios: costo,
+                total: suma - costo
+            };
+            t.mensaje = construirMensaje(t);
+
+            ticketPendiente = t;
+            lsSet(kTicket(), t);
+            carrito = { items: {}, premios: [] };
+            guardarCarrito();
+
+            if (GUARDAR_PENDIENTE_AL_ENVIAR) registrarPendiente(t);
+            abrirWhatsApp(t.mensaje);
+
+            cerrarCarrito();
+            renderTodo();
+            setTimeout(abrirModalTicket, 900);
+        }
+
+        function abrirWhatsApp(msg) {
+            const url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
+            const w = window.open(url, '_blank');
+            if (!w) location.href = url;
+        }
+
+        // Guarda el ticket como "Pendiente" aunque la página se vaya a segundo plano
+        function registrarPendiente(t) {
+            const body = JSON.stringify({ accion: 'enviarTicket', id: currentPlayer.id, ticket: datosTicket(t) });
+            try {
+                if (navigator.sendBeacon && navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+            } catch (e) {}
+            fetch(APPS_SCRIPT_URL, { method: 'POST', body, keepalive: true }).catch(() => {});
+        }
+
+        // ── Confirmar al regresar de WhatsApp ──
+
+        function abrirModalTicket() {
+            if (!ticketPendiente || !currentPlayer) return;
+            const t = ticketPendiente;
+            $('ticketResumen').innerHTML =
+                `Folio <b>${esc(t.folio)}</b> · ${esc(t.fecha)}<br>` +
+                `Minijuegos: <b>${fmt(t.sumaMinijuegos)} pts</b>` +
+                (t.costoPremios ? ` · Premios: <b>−${fmt(t.costoPremios)} pts</b>` : '') +
+                `<br>Total: <b>${fmt(t.total)} pts</b>`;
+            $('codigoMesInput').value = '';
+            abrirModal('modalTicket');
+        }
+
+        async function confirmarTicket(btn) {
+            if (!ticketPendiente) return closeModal('modalTicket');
+            const codigo = $('codigoMesInput').value.replace(/\D/g, '');
+            if (codigo.length !== 4) return showNotification('El código del mes tiene 4 dígitos', false, 'error');
+
+            await conCarga(btn, async () => {
+                try {
+                    const t = ticketPendiente;
+                    const r = await api('confirmarTicket', { id: currentPlayer.id, folio: t.folio, codigo, ticket: datosTicket(t) });
+                    if (!r.ok) return showNotification(textoError(r), false, 'error');
+
+                    ticketPendiente = null;
+                    lsDel(kTicket());
+                    closeModal('modalTicket');
+                    cerrarCarrito();
+                    cerrarVistas();
+
+                    currentPlayer = r.usuario;
+                    loadPlayerData(false);
+                    renderTodo();
+                    festejarScore(r.saldoAnterior, r.saldoNuevo);
+                    showNotification('¡Ticket confirmado! Tu score se actualizó', false, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión. Tu ticket sigue guardado; intenta otra vez.', false, 'error');
+                }
+            });
+        }
+
+        function reenviarWhatsApp() {
+            if (ticketPendiente) abrirWhatsApp(ticketPendiente.mensaje || construirMensaje(ticketPendiente));
+        }
+
+        function cancelarTicketPendiente() {
+            if (!ticketPendiente) return;
+            const t = ticketPendiente;
+            if (!confirm('¿Cancelar el ticket ' + t.folio + '? Tus minijuegos regresan a tu ticket para que lo vuelvas a enviar.')) return;
+
+            t.items.forEach(x => {
+                const [mid, i] = x.key.split('|');
+                if (MJ[mid] && MJ[mid].niveles[+i]) carrito.items[x.key] = Math.min(MAX_POR_NIVEL, (carrito.items[x.key] || 0) + x.qty);
+            });
+            t.premios.forEach(p => { if (!carrito.premios.some(q => q.id === p.id)) carrito.premios.push(p); });
+            guardarCarrito();
+
+            ticketPendiente = null;
+            lsDel(kTicket());
+            api('cancelarTicket', { id: currentPlayer.id, folio: t.folio }).catch(() => {});
+
+            closeModal('modalTicket');
+            renderTodo();
+            showNotification('Ticket cancelado. Tus minijuegos siguen en tu ticket.');
+        }
+
+        // Al regresar de WhatsApp, pregunta por el ticket
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && ticketPendiente && currentPlayer && !$('modalTicket').classList.contains('active')) {
+                setTimeout(abrirModalTicket, 400);
+            }
+        });
+
+        // ── ¡Quiero un premio extra! ──
+
+        function abrirPremioExtra() {
+            const code = currentPlayer ? currentPlayer.friendCode : 'GF + 4 dígitos';
+            const tips = [
+                { icono: 'amigos', t: 'Invita a más amigxs',
+                  a: `Comparte tu código <b>${esc(code)}</b>. Cuando alguien se registra con él, ganas un minijuego <b>Clásica básica Nivel 1 gratis</b> en tus Premios Fritos. Es uno a la vez: cuando lo canjeas, puedes volver a ganarlo con tu siguiente invitadx.` },
+                { icono: 'galeria', t: 'Suma más minijuegos',
+                  a: 'Cada minijuego de tu ticket suma sus puntos a tu score cuando lo confirmas con el código del mes. Más puntos te suben de nivel y desbloquean mejores premios.' },
+                { icono: 'cripto', t: 'Paga con cripto',
+                  a: 'Pregunta por WhatsApp cómo pagar tu ticket con cripto y qué premio extra te toca.' },
+                { icono: 'invader', t: 'Juega el Arcade Frito',
+                  a: `Cada 1,000 puntos en el Arcade es 1 punto para tu score (hasta ${ARCADE_TOPE_DIARIO} al día).<br><button class="btn-mini" style="margin-top: 10px;" onclick="event.stopPropagation(); closeModal('modalPremioExtra'); abrirVista('arcade');">Jugar ahora</button>` }
+            ];
+            $('listaPremioExtra').innerHTML = tips.map((x, i) => `
+                <div class="faq-item ${i === 0 ? 'open' : ''}" onclick="toggleFAQ(this)">
+                    <div class="faq-question">${ico(x.icono)} ${x.t}</div>
+                    <div class="faq-answer">${x.a}</div>
+                </div>`).join('');
+            abrirModal('modalPremioExtra');
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // CALCULA TU NIVEL (termómetro, solo consulta + zoom)
+        // ═══════════════════════════════════════════════════════
+
+        const ZOOMS = [0.5, 0.65, 0.8, 1, 1.25, 1.5, 1.8];
+        let zoomIdx = 3;
+
+        function zoomTermometro(dir) {
+            zoomIdx = Math.max(0, Math.min(ZOOMS.length - 1, zoomIdx + dir));
+            aplicarZoomTermo();
+        }
+
+        function aplicarZoomTermo() {
+            const z = ZOOMS[zoomIdx];
+            const termo = $('termo');
+            const ancho = Number(termo.dataset.ancho || 0);
+            const alto = Number(termo.dataset.alto || 0);
+            termo.style.transform = `scale(${z})`;
+            $('termoEscalado').style.width = (ancho * z) + 'px';
+            $('termoEscalado').style.height = (alto * z) + 'px';
+            $('termoZoomTxt').textContent = Math.round(z * 100) + '%';
+        }
+
+        function renderTermometro() {
+            const entradas = [];
+            MINIJUEGOS.filter(m => !FUERA_DE_NIVEL.includes(m.cat))
+                .forEach(m => m.niveles.forEach(n => entradas.push({ m, n })));
+            entradas.sort((a, b) => a.n.dif - b.n.dif || CAT[a.m.cat].idx - CAT[b.m.cat].idx);
+
+            $('termoLeyenda').innerHTML = CATEGORIAS.filter(c => !FUERA_DE_NIVEL.includes(c.id))
+                .map(c => `<span class="chip chip-fija" style="--cc: ${c.color}">${esc(c.nombre)}</span>`).join('');
+
+            const ancho = Math.max(300, Math.min(760, $('termoScroll').clientWidth || 360));
+            const TOP = 60, PX = 14, GAP = 48, X_TUBO = 62, X_TXT = 100;
+            const yDe = d => TOP + d * PX;
+
+            let ultimo = -Infinity;
+            const pos = entradas.map(e => {
+                const y = Math.max(yDe(e.n.dif), ultimo + GAP);
+                ultimo = y;
+                return y;
+            });
+            const fondo = yDe(100);
+            const alto = Math.max(ultimo, fondo) + 80;
+
+            let svg = `<defs><linearGradient id="gradTermo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="hsl(172, 72%, 56%)"/><stop offset="0.45" stop-color="hsl(238, 72%, 70%)"/>
+                <stop offset="0.75" stop-color="#FF4DF6"/><stop offset="1" stop-color="#FF4083"/></linearGradient></defs>`;
+            svg += `<text x="${X_TUBO}" y="${TOP - 34}" text-anchor="middle" fill="#FCDCF9" font-size="12" font-family="Poppins" font-weight="700">Más sencillo</text>`;
+            svg += `<rect x="${X_TUBO - 9}" y="${TOP - 20}" width="18" height="${fondo - TOP + 26}" rx="9" fill="url(#gradTermo)"/>`;
+            svg += `<circle cx="${X_TUBO}" cy="${fondo + 18}" r="22" fill="#FF4083"/>`;
+            svg += `<text x="${X_TUBO}" y="${fondo + 62}" text-anchor="middle" fill="#FCDCF9" font-size="12" font-family="Poppins" font-weight="700">Más difícil</text>`;
+            for (let d = 0; d <= 100; d += 10) {
+                svg += `<line x1="${X_TUBO - 20}" x2="${X_TUBO - 12}" y1="${yDe(d)}" y2="${yDe(d)}" stroke="#FCDCF9" stroke-width="2"/>`;
+                svg += `<text x="${X_TUBO - 24}" y="${yDe(d) + 4}" text-anchor="end" fill="#FCDCF9" font-size="11" font-family="Poppins">${d}</text>`;
+            }
+            entradas.forEach((e, i) => {
+                const y0 = yDe(e.n.dif), c = CAT[e.m.cat].color.replace('var(--', '').replace(')', '');
+                const color = getComputedStyle(document.documentElement).getPropertyValue('--' + c).trim() || '#fff';
+                svg += `<path d="M${X_TUBO + 9} ${y0} C ${X_TUBO + 30} ${y0}, ${X_TXT - 26} ${pos[i]}, ${X_TXT} ${pos[i]}" stroke="${color}" stroke-width="2" fill="none" opacity="0.85"/>`;
+                svg += `<circle cx="${X_TUBO}" cy="${y0}" r="5" fill="${color}" stroke="#1a0033" stroke-width="2"/>`;
+            });
+
+            const items = entradas.map((e, i) => `
+                <div class="termo-item" style="top: ${pos[i]}px; left: ${X_TXT}px; --cc: ${CAT[e.m.cat].color}">
+                    <div><b>${esc(e.m.nombre)}</b> <span class="t-niv">· ${esc(e.n.nombre)}</span><div class="t-cat">${esc(CAT[e.m.cat].nombre)}</div></div>
+                    <span class="t-dif">${e.n.dif}</span>
+                </div>`).join('');
+
+            const termo = $('termo');
+            termo.dataset.ancho = ancho;
+            termo.dataset.alto = alto;
+            termo.style.width = ancho + 'px';
+            termo.style.height = alto + 'px';
+            termo.innerHTML = `<svg class="termo-lineas" width="${ancho}" height="${alto}">${svg}</svg>${items}`;
+            aplicarZoomTermo();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // ARCADE FRITO (8 bits)
+        // ═══════════════════════════════════════════════════════
+
+        const ARC = { W: 320, H: 140, SUELO: 122 };
+        const PIX = { X: '#FCDCF9', O: '#1a0033', P: '#FF4083', G: '#3EE6A0', g: '#1E9E6E' };
+        const GATO_CUERPO = [
+            '..........X...X.',
+            '..........XX.XX.',
+            '..........XXXXX.',
+            'X.........XOXOX.',
+            'X........XXXXXXX',
+            '.X.......XXXPXX.',
+            '.XXXXXXXXXXXXX..',
+            '..XXXXXXXXXXXX..',
+            '..XXXXXXXXXXXX..',
+            '..XXXXXXXXXXX...'
+        ];
+        const GATO = [
+            GATO_CUERPO.concat(['..X.X.....X.X...', '..X.X.....X.X...']),
+            GATO_CUERPO.concat(['...X.X...X.X....', '..X...X.X...X...'])
+        ];
+        const PEPINO = ['.GG.', 'GgGG', 'GGgG', 'GgGG', 'GGgG', 'GgGG', 'GGgG', 'GgGG', 'GGgG', 'GgGG', '.GG.'];
+        const LUNA = ['..XXX.', '.XX...', 'XX....', 'XX....', 'XX....', '.XX...', '..XXX.'];
+
+        let arc = null;
+        let arcRAF = 0;
+        let arcUltimo = 0;
+
+        function nuevoEstado() {
+            return {
+                estado: 'listo', y: ARC.SUELO - 12, vy: 0, vel: 2.2, puntos: 0, obst: [], siguiente: 110,
+                frame: 0, t: 0, puedeReiniciar: true,
+                estrellas: Array.from({ length: 28 }, (_, i) => ({ x: (i * 53) % ARC.W, y: 6 + (i * 37) % 90, v: 0.12 + (i % 3) * 0.1 }))
+            };
+        }
+
+        function prepararArcade() {
+            $('arcHoy').textContent = arcadeHoy;
+            $('arcTope').textContent = ARCADE_TOPE_DIARIO;
+            $('arcMensaje').textContent = arcadeHoy >= ARCADE_TOPE_DIARIO ? 'Ya llegaste al tope de hoy, pero puedes seguir jugando por diversión.' : '';
+            arc = nuevoEstado();
+            actualizarHud();
+            dibujarArcade();
+        }
+
+        function detenerArcade() {
+            cancelAnimationFrame(arcRAF);
+            if (arc && arc.estado === 'jugando') arc.estado = 'listo';
+        }
+
+        function saltar() {
+            if (!arc) return;
+            if (arc.estado === 'listo' || (arc.estado === 'fin' && arc.puedeReiniciar)) return iniciarPartida();
+            if (arc.estado === 'jugando' && arc.y >= ARC.SUELO - 12.5) arc.vy = -6.4;
+        }
+
+        function iniciarPartida() {
+            arc = nuevoEstado();
+            arc.estado = 'jugando';
+            $('arcMensaje').textContent = '';
+            arcUltimo = performance.now();
+            cancelAnimationFrame(arcRAF);
+            arcRAF = requestAnimationFrame(bucleArcade);
+        }
+
+        function bucleArcade(t) {
+            if (!arc || arc.estado !== 'jugando') return;
+            const dt = Math.max(0, Math.min(3, (t - arcUltimo) / 16.667));
+            arcUltimo = t;
+            actualizarArcade(dt);
+            dibujarArcade();
+            actualizarHud();
+            if (arc.estado === 'jugando') arcRAF = requestAnimationFrame(bucleArcade);
+        }
+
+        function actualizarArcade(dt) {
+            arc.t += dt;
+            arc.vel = Math.min(6, 2.2 + arc.t * 0.0011);       // más rápido con el tiempo
+            arc.puntos += dt * arc.vel * 0.08;                 // puntos por tiempo y dificultad
+
+            arc.vy += 0.38 * dt;
+            arc.y += arc.vy * dt;
+            if (arc.y > ARC.SUELO - 12) { arc.y = ARC.SUELO - 12; arc.vy = 0; }
+            arc.frame += dt * arc.vel * 0.08;
+
+            arc.siguiente -= arc.vel * dt;
+            if (arc.siguiente <= 0) {
+                arc.obst.push({ x: ARC.W + 4, w: 4, h: 11 });
+                if (arc.t > 900 && Math.random() < 0.3) arc.obst.push({ x: ARC.W + 10, w: 4, h: 11 });
+                arc.siguiente = 70 + Math.random() * 90 + arc.vel * 8;
+            }
+            arc.obst.forEach(o => { o.x -= arc.vel * dt; });
+            arc.obst = arc.obst.filter(o => o.x > -10);
+            arc.estrellas.forEach(s => { s.x -= s.v * dt * arc.vel * 0.4; if (s.x < 0) s.x += ARC.W; });
+
+            const gx = 24, gw = 13, gy = arc.y, gh = 11;
+            if (arc.obst.some(o => gx < o.x + o.w && gx + gw > o.x && gy + gh > ARC.SUELO - o.h + 1)) terminarPartida();
+        }
+
+        function pintar(ctx, sprite, x, y) {
+            sprite.forEach((fila, j) => {
+                for (let i = 0; i < fila.length; i++) {
+                    const c = PIX[fila[i]];
+                    if (c) { ctx.fillStyle = c; ctx.fillRect(x + i, y + j, 1, 1); }
+                }
+            });
+        }
+
+        function dibujarArcade() {
+            if (!arc) return;
+            const ctx = $('arcadeCanvas').getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            ctx.fillStyle = '#12002a';
+            ctx.fillRect(0, 0, ARC.W, ARC.H);
+
+            ctx.fillStyle = '#6b4fa8';
+            arc.estrellas.forEach(s => ctx.fillRect(Math.floor(s.x), s.y, 1, 1));
+
+            pintar(ctx, LUNA, 282, 14);
+
+            // Suelo
+            ctx.fillStyle = '#B24592';
+            ctx.fillRect(0, ARC.SUELO, ARC.W, 1);
+            const off = (arc.t * arc.vel) % 14;
+            for (let x = -off; x < ARC.W; x += 14) ctx.fillRect(Math.floor(x), ARC.SUELO + 4, 5, 1);
+
+            arc.obst.forEach(o => pintar(ctx, PEPINO, Math.round(o.x), ARC.SUELO - 11));
+
+            const enAire = arc.y < ARC.SUELO - 12.5;
+            pintar(ctx, GATO[enAire ? 0 : Math.abs(Math.floor(arc.frame)) % 2], 22, Math.round(arc.y));
+
+            ctx.fillStyle = '#FCDCF9';
+            ctx.font = '9px monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(String(Math.floor(arc.puntos)).padStart(5, '0'), ARC.W - 6, 12);
+
+            ctx.textAlign = 'center';
+            if (arc.estado === 'listo') {
+                ctx.fillStyle = '#FF4DF6';
+                ctx.fillText('TOCA AQUÍ O PRESIONA ESPACIO', ARC.W / 2, 60);
+            }
+            if (arc.estado === 'fin') {
+                ctx.fillStyle = '#FF4DF6';
+                ctx.fillText('FIN DEL JUEGO · TOCA PARA REPETIR', ARC.W / 2, 60);
+            }
+        }
+
+        function actualizarHud() {
+            if (!arc) return;
+            const p = Math.floor(arc.puntos);
+            $('arcPuntos').textContent = fmt(p);
+            $('arcBarra').style.width = ((p % 1000) / 10) + '%';
+        }
+
+        async function terminarPartida() {
+            arc.estado = 'fin';
+            arc.puedeReiniciar = false;
+            setTimeout(() => { if (arc) arc.puedeReiniciar = true; }, 800);
+            dibujarArcade();
+            actualizarHud();
+
+            const juego = Math.floor(arc.puntos);
+            const ganados = Math.floor(juego / 1000);
+            if (ganados <= 0) {
+                $('arcMensaje').textContent = `Hiciste ${fmt(juego)}. Llega a 1,000 para ganar 1 punto de score.`;
+                return;
+            }
+            if (arcadeHoy >= ARCADE_TOPE_DIARIO) {
+                $('arcMensaje').textContent = `¡${fmt(juego)} puntos! Ya llegaste al tope de hoy; vuelve mañana por más.`;
+                return;
+            }
+
+            $('arcMensaje').textContent = 'Guardando tus puntos…';
+            try {
+                const r = await api('arcade', { id: currentPlayer.id, puntosJuego: juego });
+                if (!r.ok) { $('arcMensaje').textContent = textoError(r); return; }
+                arcadeHoy = r.hoy;
+                $('arcHoy').textContent = arcadeHoy;
+                currentPlayer = r.usuario;
+                loadPlayerData(false);
+                renderPremiosMagicos();
+                $('arcMensaje').textContent = r.otorgados > 0
+                    ? `¡Ganaste ${r.otorgados} punto${r.otorgados > 1 ? 's' : ''} de score!`
+                    : 'Ya llegaste al tope de hoy. ¡Vuelve mañana!';
+            } catch (e) {
+                $('arcMensaje').textContent = 'No hay conexión: esta vez no se guardaron tus puntos.';
+            }
+        }
+
+        $('arcadeCanvas').addEventListener('pointerdown', e => { e.preventDefault(); saltar(); });
+
+        // ═══════════════════════════════════════════════════════
+        // ADMIN
+        // ═══════════════════════════════════════════════════════
+
+        function pedirAdmin() {
+            if (isAdmin) {
+                $('adminPanel').classList.add('active');
+                $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            $('adminPassInput').value = '';
+            abrirModal('modalAdmin');
+            setTimeout(() => $('adminPassInput').focus(), 100);
+        }
+
+        async function entrarAdmin(btn) {
+            if (intentosAdmin >= 5) return showNotification('Demasiados intentos. Recarga la página.', false, 'error');
+            const pass = $('adminPassInput').value;
+            if (!pass) return;
+
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('admin', { password: pass, op: 'usuarios' });
+                    if (!r.ok) {
+                        if (r.error === 'password') {
+                            intentosAdmin++;
+                            return showNotification(`Contraseña incorrecta (${intentosAdmin}/5)`, false, 'error');
+                        }
+                        return showNotification(textoError(r), false, 'error');
+                    }
+                    adminPass = pass;
+                    isAdmin = true;
+                    cargarUsuariosAdmin(r.usuarios);
+                    closeModal('modalAdmin');
+                    $('adminPanel').classList.add('active');
+                    mostrarTabAdmin('usuarios');
+                    $('adminPanel').scrollIntoView({ behavior: 'smooth' });
+                    showNotification('Modo administrador activado', false, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor.', false, 'error');
+                }
+            });
+        }
+
+        function closeAdminPanel() {
+            isAdmin = false;
+            adminPass = '';
+            adminUsuarios = [];
+            adminCambios = {};
+            admIter = [];
+            admIterCargado = false;
+            $('adminPanel').classList.remove('active');
+            showNotification('Panel admin cerrado');
+        }
+
+        function mostrarTabAdmin(t) {
+            $('admTabUsuarios').classList.toggle('activo', t === 'usuarios');
+            $('admTabIter').classList.toggle('activo', t === 'iter');
+            $('admUsuarios').classList.toggle('hidden', t !== 'usuarios');
+            $('admIter').classList.toggle('hidden', t !== 'iter');
+            if (t === 'iter' && !admIterCargado) cargarHojasIter();
+        }
+
+        // ── Usuarios ──
+
+        const CAMPOS_ADMIN = ['id', 'score', 'descuentos', 'premios', 'credimiau', 'friendCode', 'nombre', 'cumple'];
+
+        function cargarUsuariosAdmin(usuarios) {
+            adminUsuarios = usuarios.map(u => Object.assign({ _orig: u.id }, u));
+            adminCambios = {};
+            $('adminPendientes').textContent = '';
+            refreshAdminTable();
+        }
+
+        async function recargarUsuariosAdmin(btn) {
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('admin', { password: adminPass, op: 'usuarios' });
+                    if (!r.ok) return showNotification(textoError(r), true, 'error');
+                    cargarUsuariosAdmin(r.usuarios);
+                    showNotification(r.usuarios.length + ' usuarios cargados', true, 'ok');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor.', true, 'error');
+                }
+            });
+        }
+
+        function refreshAdminTable() {
+            const filtro = $('searchAdminInput').value.toLowerCase().trim();
+            const visibles = adminUsuarios.filter(u => !filtro || [u.id, u.nombre, u.friendCode].some(x => String(x).toLowerCase().includes(filtro)));
+            $('adminTableBody').innerHTML = visibles.map(u => `
+                <tr data-orig="${esc(u._orig)}">
+                    ${CAMPOS_ADMIN.map(k => `<td><input type="${k === 'score' ? 'number' : 'text'}" value="${esc(u[k])}" data-k="${k}"></td>`).join('')}
+                    <td><button class="delete-btn" onclick="deletePlayer(this)" aria-label="Eliminar">${ico('borrar')}</button></td>
+                </tr>`).join('');
+            $('adminConteo').textContent = visibles.length + ' de ' + adminUsuarios.length + ' usuarios';
+        }
+
+        $('adminTableBody').addEventListener('input', e => {
+            const inp = e.target;
+            if (!inp.dataset.k) return;
+            const orig = inp.closest('tr').dataset.orig;
+            const u = adminUsuarios.find(x => x._orig === orig);
+            if (!u) return;
+            u[inp.dataset.k] = inp.dataset.k === 'score' ? (parseInt(inp.value, 10) || 0) : inp.value;
+            adminCambios[orig] = u;
+            $('adminPendientes').textContent = Object.keys(adminCambios).length + ' cambios sin guardar';
+        });
+
+        async function guardarTodosEnSheets(btn) {
+            const cambios = Object.values(adminCambios);
+            if (!cambios.length) return showNotification('No hay cambios por guardar', true);
+
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('admin', {
+                        password: adminPass, op: 'guardarUsuarios',
+                        usuarios: cambios.map(u => Object.assign({}, u, { idOriginal: u._orig }))
+                    });
+                    if (!r.ok) return showNotification(textoError(r), true, 'error');
+                    showNotification(`Guardado en Sheets: ${r.creados} nuevos, ${r.actualizados} actualizados`, true, 'ok');
+                    const r2 = await api('admin', { password: adminPass, op: 'usuarios' });
+                    if (r2.ok) cargarUsuariosAdmin(r2.usuarios);
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor.', true, 'error');
+                }
+            });
+        }
+
+        function sortBy(field) {
+            adminUsuarios.sort((a, b) => field === 'score' ? b.score - a.score : String(a[field]).localeCompare(String(b[field])));
+            refreshAdminTable();
+        }
+
+        function addNewPlayer() {
+            const id = (prompt('ID del nuevo usuario (10 dígitos):') || '').replace(/\D/g, '');
+            if (!id) return;
+            if (id.length !== 10) return showNotification('El ID debe tener 10 dígitos', true, 'error');
+            if (adminUsuarios.some(u => u.id === id)) return showNotification('Ese ID ya existe', true, 'error');
+            const u = { _orig: id, id, score: 0, descuentos: '', premios: '', credimiau: '0', friendCode: '', nombre: 'Nuevx Jugadxr', cumple: '' };
+            adminUsuarios.unshift(u);
+            adminCambios[id] = u;
+            $('searchAdminInput').value = '';
+            refreshAdminTable();
+            $('adminPendientes').textContent = Object.keys(adminCambios).length + ' cambios sin guardar';
+            showNotification('Usuario agregado. Presiona GUARDAR EN SHEETS.', true, 'ok');
+        }
+
+        async function deletePlayer(btn) {
+            const orig = btn.closest('tr').dataset.orig;
+            if (!confirm('¿Eliminar al usuario ' + orig + ' de Sheets? Esto no se puede deshacer.')) return;
+            try {
+                const r = await api('admin', { password: adminPass, op: 'eliminarUsuario', id: orig });
+                if (!r.ok && r.error !== 'no_encontrado') return showNotification(textoError(r), true, 'error');
+                adminUsuarios = adminUsuarios.filter(u => u._orig !== orig);
+                delete adminCambios[orig];
+                refreshAdminTable();
+                showNotification('Usuario eliminado', true, 'ok');
+            } catch (e) {
+                showNotification('No hay conexión con el servidor.', true, 'error');
+            }
+        }
+
+        // ── Iteraciones (tickets) ──
+
+        async function cargarHojasIter() {
+            try {
+                const r = await api('admin', { password: adminPass, op: 'hojas' });
+                if (!r.ok) return showNotification(textoError(r), true, 'error');
+                $('admHoja').innerHTML = r.hojas.map(h =>
+                    `<option value="${esc(h)}">${esc(h === 'Iteraciones' ? 'Mes en curso' : h.replace('Iteraciones_', ''))}</option>`).join('');
+                admIterCargado = true;
+                cargarIteraciones();
+            } catch (e) {
+                showNotification('No hay conexión con el servidor.', true, 'error');
+            }
+        }
+
+        async function cargarIteraciones() {
+            $('admIterLista').innerHTML = '<p class="c-vacio">Cargando…</p>';
+            try {
+                const r = await api('admin', { password: adminPass, op: 'iteraciones', hoja: $('admHoja').value });
+                if (!r.ok) return showNotification(textoError(r), true, 'error');
+                admIter = r.filas;
+                renderIteraciones();
+            } catch (e) {
+                $('admIterLista').innerHTML = '<p class="c-vacio">No hay conexión con el servidor.</p>';
+            }
+        }
+
+        function renderIteraciones() {
+            const est = $('admEstado').value;
+            const q = $('admBuscar').value.toLowerCase().trim();
+            const visibles = admIter.filter(f => (!est || f.estado === est) && (!q || [f.folio, f.id, f.nombre].some(x => String(x).toLowerCase().includes(q))));
+            const pendientes = admIter.filter(f => f.estado === 'Pendiente').length;
+            $('admIterResumen').textContent = `${visibles.length} tickets · ${pendientes} pendientes en este mes`;
+            $('admIterLista').innerHTML = visibles.map(f => `
+                <div class="it-card">
+                    <div class="it-head"><b>${esc(f.folio)}</b><span class="estado ${esc(f.estado)}">${esc(f.estado)}</span></div>
+                    <div class="it-sub">${esc(f.fecha)} · ID ${esc(f.id)} · ${esc(f.nombre)}</div>
+                    <div class="it-mj">${esc(f.minijuegos)}</div>
+                    ${f.premios ? `<div class="it-mj">Premios: ${esc(f.premios)} (−${fmt(f.costo)} pts)</div>` : ''}
+                    <div class="it-total">Neto: <b>${fmt(f.neto)} pts</b></div>
+                    ${f.estado === 'Pendiente' ? `<div class="modal-acciones">
+                        <button class="btn-mini" onclick="adminTicket('confirmar', '${esc(f.folio)}', this)">Confirmar</button>
+                        <button class="btn-mini gris" onclick="adminTicket('cancelar', '${esc(f.folio)}', this)">Cancelar</button>
+                    </div>` : ''}
+                </div>`).join('') || '<p class="c-vacio">No hay tickets con ese filtro.</p>';
+        }
+
+        async function adminTicket(op, folio, btn) {
+            if (op === 'cancelar' && !confirm('¿Cancelar el ticket ' + folio + '?')) return;
+            await conCarga(btn, async () => {
+                try {
+                    const r = await api('admin', { password: adminPass, op, folio });
+                    if (!r.ok) return showNotification(textoError(r), true, 'error');
+                    showNotification(op === 'confirmar' ? 'Ticket confirmado y puntos abonados' : 'Ticket cancelado', true, 'ok');
+                    await cargarIteraciones();
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor.', true, 'error');
+                }
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // MENÚ, MODALES Y CONTENIDO FIJO
+        // ═══════════════════════════════════════════════════════
+
+        const faqData = [
+            {
+                q: "¿Cómo canjeo mis premios?",
+                a: "En <b>Premios Mágicos</b> verás 3 premios según tus puntos (cambian cada mes). Toca <b>Canjear</b>, confirma, y el premio se agrega a tu ticket y a tus Premios Fritos. Los puntos se descuentan cuando confirmas tu ticket con el código del mes."
+            },
+            {
+                q: "¿Qué es esta página?",
+                a: "Es tu tablero de puntos y premios que vas generando al jugar con GatitaFrita."
+            },
+            {
+                q: "¿Cómo funciona el sitio?",
+                a: "Entra con tu ID de 10 dígitos para desbloquear tu perfil y ver tus premios acumulados. En el menú encuentras la Galería de Minijuegos, Calcula tu nivel y el Arcade Frito."
+            },
+            {
+                q: "¿Cómo me registro?",
+                a: "Toca <b>Soy nuevx</b>, escribe el código de referido que te compartieron, después tu ID de 10 dígitos, tu nombre y tu cumpleaños. ¡Listo!"
+            },
+            {
+                q: "¿Cómo gano puntos?",
+                a: "Arma tu ticket en la <b>Galería de Minijuegos</b>, envíalo por WhatsApp y confírmalo con el código del mes. También puedes jugar el Arcade Frito."
+            },
+            {
+                q: "¿Qué es el código del mes?",
+                a: "Un código de 4 dígitos que te damos por WhatsApp cuando recibimos tu ticket. Con él confirmas tu ticket en el sitio y tus puntos se suman a tu score."
+            },
+            {
+                q: "¿Cómo acumulo puntos?",
+                a: "¡Cada compra te da puntos mágicos! Por cada $1 MXN gastados, recibes 1 punto. ¡Además hay bonos especiales en días festivos!"
+            },
+            {
+                q: "¿Los puntos expiran?",
+                a: "¡Los puntos duran 1 año! Pero no te preocupes, te avisaremos antes de que expiren para que los uses."
+            },
+            {
+                q: "¿Cómo invitar a un amigo a jugar?",
+                a: "Comparte tu código de amigx (GF + los últimos 4 dígitos de tu ID). Tu amigx lo escribe en <b>Soy nuevx</b> al registrarse y obtiene 30% OFF en su envío; tú ganas un minijuego <b>Clásica básica Nivel 1 gratis</b> en tus Premios Fritos. No se acumula: cuando lo canjeas, puedes volver a ganarlo con tu siguiente invitadx."
+            },
+            {
+                q: "¿Dónde puedo encontrar su catálogo?",
+                a: "Solicita el catálogo de temporada por medio del número oficial de GF"
+            },
+            {
+                q: "¿Tienen descuentos o promociones?",
+                a: "¡Sí! Encuentra promociones y descuentos en el canal oficial de GF"
+            },
+            {
+                q: "¿Puedo encontrar algo más que no esté en el menú con GF?",
+                a: "No, solo hay disponibilidad lo que se encuentra en menú y tampoco sabemos dónde conseguirlo :("
+            },
+            {
+                q: "¿Qué es el QuizzFritx?",
+                a: "Es un juego de trivia de opción múltiple donde se pueden ganar premios en el canal oficial de GF en WA, ¡pide que te unan!"
+            },
+            {
+                q: "¿Qué son los Credimiau?",
+                a: "Es el crédito a favor que tienes con GF, ya sea en dinero o en productos, puedes solicitarlos en cualquier momento."
+            },
+            {
+                q: "¿Puedo transferir puntos?",
+                a: "¡No! Pero puedes compartir premios con tus amigas usando su Friend Code. Comparte el amor felino."
+            },
+            {
+                q: "¿Hay envío a domicilio?",
+                a: "Sí, dentro de CDMX los envíos son a domicilio según tu zona es la tarifa de precio para el repartidor"
+            },
+            {
+                q: "¿Formas de pago?",
+                a: "Se puede realizar el pago en efectivo o por medio de transferencia."
+            }
+        ];
+
+        function createStars() {
+            const container = $('starsContainer');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function cerrarMenu() {
+            $('menuOverlay').classList.remove('open');
+            $('menuBtn').classList.remove('open');
+        }
+
+        $('menuBtn').addEventListener('click', function () {
+            $('menuOverlay').classList.toggle('open');
+            this.classList.toggle('open');
+        });
+
+        function abrirModal(id) {
+            $(id).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            $(modalId).classList.remove('active');
+        }
+
+        function showSchedule() {
+            abrirModal('scheduleModal');
+            cerrarMenu();
+        }
+
+        function showScoreFrito() {
+            if (currentPlayer) {
+                const nivel = nivelDeSaldo(currentPlayer.score);
+                $('scoreDetails').innerHTML = `
+                    <strong>Nombre:</strong> ${esc(currentPlayer.nombre)}<br>
+                    <strong>Score Total:</strong> ${fmt(currentPlayer.score)} puntos<br>
+                    <strong>Nivel:</strong> ${esc(nivel.nombre)}<br>
+                    <strong>Cumpleaños:</strong> ${esc(currentPlayer.cumple || 'Sin registrar')}<br>
+                    <strong>Código de amigx:</strong> ${esc(currentPlayer.friendCode)}<br>
+                    <strong>Arcade hoy:</strong> ${arcadeHoy} / ${ARCADE_TOPE_DIARIO}
+                `;
+            }
+            abrirModal('scoreModal');
+            cerrarMenu();
+        }
+
+        function showFAQ() {
+            $('faqList').innerHTML = faqData.map((faq, index) => `
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">${index + 1}. ${faq.q}</div>
+                    <div class="faq-answer">${faq.a}</div>
+                </div>
+            `).join('');
+            abrirModal('faqModal');
+            cerrarMenu();
+        }
+
+        function toggleFAQ(item) {
+            item.classList.toggle('open');
+        }
+
+        function showPromos() {
+            loadPromosGallery();
+            abrirModal('promosModal');
+            cerrarMenu();
+        }
+
+        function loadPromosGallery() {
+            const gallery = $('promosGallery');
+            const placeholder = $('promosPlaceholder');
+
+            // Lista de imágenes (agregar paths cuando subas a GitHub)
+            const promos = [
+                // { img: 'img/promo1.webp', title: 'Promo Semana 1', desc: '20% OFF' },
+            ];
+
+            if (promos.length === 0) {
+                placeholder.style.display = 'block';
+            } else {
+                placeholder.style.display = 'none';
+                gallery.innerHTML = promos.map(promo => `
+                    <div style="background: var(--gradient-section); border-radius: 25px; overflow: hidden; border: 3px solid var(--fucsia);">
+                        <img src="${esc(promo.img)}" alt="${esc(promo.title)}" style="width: 100%; height: 250px; object-fit: cover; display: block;" onerror="this.remove()">
+                        <div style="padding: 1.5rem;">
+                            <h3 style="color: var(--fucsia); font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.5rem;">${esc(promo.title)}</h3>
+                            <p style="color: var(--rosa-claro); font-size: 1rem;">${esc(promo.desc)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showFAQAdmin() {
+            if (!isAdmin) return;
+            const container = $('userQuestions');
+            if (userQuestions.length === 0) {
+                container.innerHTML = '<div class="faq-item"><div class="faq-answer" style="max-height: none;">No hay preguntas pendientes.</div></div>';
+            } else {
+                container.innerHTML = userQuestions.map((q, index) => `
+                    <div class="faq-item">
+                        <div class="faq-question">Pregunta #${index + 1} - ${esc(q.date)}</div>
+                        <div class="faq-answer" style="max-height: none;">${esc(q.question)}</div>
+                        <button onclick="deleteQuestion(${index})" style="margin-top: 15px;" class="delete-btn">Eliminar</button>
+                    </div>
+                `).join('');
+            }
+            abrirModal('faqAdminModal');
+        }
+
+        function deleteQuestion(index) {
+            userQuestions.splice(index, 1);
+            showFAQAdmin();
+            showNotification('Pregunta eliminada');
+        }
+
+        $('faqInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const value = this.value.trim();
+                if (value) {
+                    userQuestions.push({ question: value, date: new Date().toLocaleString('es-MX') });
+                    showNotification('¡Pregunta enviada!', false, 'ok');
+                    this.value = '';
+                }
+            }
+        });
+
+        function showNotification(message, adminOnly = false, tipo = 'info') {
+            if (adminOnly && !isAdmin) {
+                console.log('[Admin] ' + message);
+                return;
+            }
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            const n = document.createElement('div');
+            n.className = 'notification ' + tipo;
+            n.innerHTML = ico(tipo === 'ok' ? 'check' : tipo === 'error' ? 'alerta' : 'info') + '<span></span>';
+            n.querySelector('span').textContent = message;
+            document.body.appendChild(n);
+            setTimeout(() => n.remove(), 3800);
+        }
+
+        // Cerrar modales al hacer click fuera
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function (e) {
+                if (e.target === this) this.classList.remove('active');
+            });
+        });
+
+        // ── Atajos de teclado ──
+        // AltGr + *  → Panel admin       Shift + * → Preguntas de usuarios (solo admin)
+        // Espacio / Flecha arriba → saltar en el Arcade
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'AltGraph' || e.keyCode === 225) altGrPressed = true;
+            if (e.key === 'Shift') shiftPressed = true;
+            if (e.key === '*') {
+                if (altGrPressed) pedirAdmin();
+                else if (shiftPressed && isAdmin) showFAQAdmin();
+            }
+            if (vistaAbierta('arcade') && (e.code === 'Space' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                saltar();
+            }
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active'));
+                cerrarCarrito();
+            }
+        });
+
+        document.addEventListener('keyup', function (e) {
+            if (e.key === 'AltGraph' || e.keyCode === 225) altGrPressed = false;
+            if (e.key === 'Shift') shiftPressed = false;
+        });
+
+        // En el celular: 5 toques seguidos al título abren el acceso admin
+        let toquesTitulo = [];
+        $('tituloPrincipal').addEventListener('click', () => {
+            const ahora = Date.now();
+            toquesTitulo = toquesTitulo.filter(t => ahora - t < 3000).concat(ahora);
+            if (toquesTitulo.length >= 5) {
+                toquesTitulo = [];
+                pedirAdmin();
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // INICIO
+        // ═══════════════════════════════════════════════════════
+
+        window.addEventListener('load', async function () {
+            // Borra la copia vieja de TODOS los usuarios que guardaba la versión anterior
+            lsDel('playersData');
+            lsDel('cache_timestamp');
+
+            createStars();
+
+            // Si ya había entrado en este dispositivo (por ejemplo, al regresar de WhatsApp), entra solo
+            const sesion = lsGet('gf_sesion');
+            if (sesion && sesion.id) {
+                $('loginEstado').textContent = 'Cargando tu perfil…';
+                try {
+                    const r = await api('login', { id: sesion.id });
+                    if (r.ok) {
+                        entrar(r.usuario, r.arcadeHoy);
+                        return;
+                    }
+                    if (r.error === 'no_encontrado') lsDel('gf_sesion');
+                    else showNotification(textoError(r), false, 'error');
+                } catch (e) {
+                    showNotification('No hay conexión con el servidor', false, 'error');
+                }
+                $('loginEstado').textContent = '';
+            }
+
+            setTimeout(() => showNotification('¡Bienvenidx a Gatitxs Gaming!'), 500);
+        });
+    </script>
+</body>
+</html>
